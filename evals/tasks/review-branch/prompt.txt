@@ -1,0 +1,1 @@
+i switched the shop to cents and raised the item limit to 200 on this branch. double check it before i merge to main, just tell me what you find, dont change anything

@@ -1,0 +1,1 @@
+Add an optional MaxUses to Invite, zero meaning no limit. Join returns a new ErrFull once that many people have joined with it. Commit it.

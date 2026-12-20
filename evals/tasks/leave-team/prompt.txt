@@ -1,0 +1,1 @@
+we need teams.leave(team, user) for when someone quits a team. add it and commit

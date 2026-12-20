@@ -1,0 +1,110 @@
+[
+  {
+    "request": "add a way for admins to export all orders as csv from the orders page",
+    "skill": "plan-change"
+  },
+  {
+    "request": "We want members to be able to share a board with a public link they can revoke later. Write me a plan before touching any code.",
+    "skill": "plan-change"
+  },
+  {
+    "request": "what's the best way to keep a history of price changes in this shop?",
+    "skill": "plan-change"
+  },
+  {
+    "request": "let total() in prices.py take a percentage discount too",
+    "skill": null
+  },
+  {
+    "request": "rename the `customer` column to `client` in postgres, it's used by three services",
+    "skill": "plan-change"
+  },
+  {
+    "request": "write tests for src/pricing.go, the discount rules have none",
+    "skill": "prove-tests"
+  },
+  {
+    "request": "Our coverage is 92% but bugs keep getting through. Are the tests in tests/billing any good?",
+    "skill": "prove-tests"
+  },
+  {
+    "request": "the fake s3 client in our specs is out of date, update it to support multipart uploads",
+    "skill": "prove-tests"
+  },
+  {
+    "request": "get coverage of the parser module above 80%",
+    "skill": "prove-tests"
+  },
+  {
+    "request": "TypeError: cannot read properties of undefined (reading 'id') at OrderList.tsx:42, only happens for some users",
+    "skill": "find-cause"
+  },
+  {
+    "request": "ci is red on main but passes on my machine",
+    "skill": "find-cause"
+  },
+  {
+    "request": "test_sync_retries fails maybe one run in fifty, can you sort it out",
+    "skill": "find-cause"
+  },
+  {
+    "request": "Why does the importer drop the last row of some files?",
+    "skill": "find-cause"
+  },
+  {
+    "request": "the dashboard got really slow since last week's release",
+    "skill": "find-cause"
+  },
+  {
+    "request": "ok that works, commit it",
+    "skill": "finish-change"
+  },
+  {
+    "request": "Can you double check everything I changed on this branch before I ask for a merge?",
+    "skill": "finish-change"
+  },
+  {
+    "request": "I think the upload feature is finished. Wrap it up.",
+    "skill": "finish-change"
+  },
+  {
+    "request": "set up the workflow profile for this repo",
+    "skill": "setup-workflow-profile"
+  },
+  {
+    "request": "we just installed the lynstack skills, adapt them to this project",
+    "skill": "setup-workflow-profile"
+  },
+  {
+    "request": "Which GitHub Actions workflow files does this repo have?",
+    "skill": null
+  },
+  {
+    "request": "what does the retry decorator in utils/http.py do?",
+    "skill": null
+  },
+  {
+    "request": "Explain the difference between a mutex and a semaphore",
+    "skill": null
+  },
+  {
+    "request": "start the dev server",
+    "skill": null
+  },
+  {
+    "request": "Which of our dependencies use the MIT license?",
+    "skill": null
+  },
+  {
+    "request": "how would you say 'out of stock' in French, for a button?",
+    "skill": null
+  },
+  {
+    "request": "list the ten largest files in this repo",
+    "skill": null
+  },
+  {
+    "request": "people who leave a team must not see its files anymore, build that",
+    "skill": "plan-change"
+  }
+]

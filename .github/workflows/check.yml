@@ -1,0 +1,36 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DISABLE_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Rules of this repository
+        run: python3 scripts/check.py
+      - name: Tests of those rules
+        run: python3 -m unittest discover tests
+      - name: Agent Skills specification
+        run: for skill in skills/*/; do uvx --from skills-ref==0.1.1 agentskills validate "$skill"; done
+      - name: The skills CLI installs every skill
+        run: |
+          copy=$(mktemp -d)
+          cd "$copy"
+          npx --yes skills@1.11.0 add "$GITHUB_WORKSPACE" --skill '*' --agent claude-code --copy --yes
+          diff -r "$GITHUB_WORKSPACE/skills" .claude/skills

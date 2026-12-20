@@ -1,0 +1,15 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "The workflow",
+      "description": "One skill for each step of a change: design it, test it, find what broke, finish it.",
+      "skills": ["plan-change", "prove-tests", "find-cause", "finish-change"]
+    },
+    {
+      "title": "Setup",
+      "description": "Optional: writes down your project's own facts for the skills above.",
+      "skills": ["setup-workflow-profile"]
+    }
+  ]
+}

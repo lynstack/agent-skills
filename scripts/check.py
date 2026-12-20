@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Check what the Agent Skills spec and this repository require of every skill.
+
+Usage: python3 scripts/check.py [repository root]
+
+Prints each problem and exits 1 when there is any. Needs only Python's standard library.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+MAX_NAME = 64
+MAX_DESCRIPTION = 1024
+MAX_LINES = 500
+
+# The skill that writes the profile, which the others read.
+SETUP = "setup-workflow-profile"
+TEMPLATE = "assets/workflow-profile.md"
+
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+FENCE = re.compile(r"^```.*?^```", re.M | re.S)
+SHARED = re.compile(r"<!-- shared:learn -->\n(.*?)<!-- /shared:learn -->", re.S)
+HYPHENATED = re.compile(r"`([a-z]+(?:-[a-z]+)+)`")
+ENTRIES_USED = re.compile(r"Profile entries used here: (.*?)\.(?:\s|$)", re.S)
+REMINDER = re.compile(r"Load the `plan-change` skill .*? review\.")
+REMINDER_FILES = ("README.md", f"skills/{SETUP}/SKILL.md", "scripts/eval_tasks.py")
+ENTRY_MENTIONED = re.compile(r"profile's\s+\*\*([^*]+)\*\*")
+ENTRY_DEFINED = re.compile(r"^- \*\*([^*]+)\*\*:", re.M)
+BOLD = re.compile(r"\*\*([^*]+)\*\*")
+
+
+def names_in(pattern: re.Pattern, text: str) -> set[str]:
+    """The names a pattern finds, each on one line however the text wraps."""
+    return {" ".join(name.split()) for name in pattern.findall(text)}
+
+
+def read_frontmatter(text: str) -> tuple[dict[str, str], str] | None:
+    """The top-level fields and the body, or None when the frontmatter is missing or unclosed."""
+    match = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if match is None:
+        return None
+    fields = {}
+    for line in match[1].splitlines():
+        field = re.match(r"([A-Za-z][\w-]*):\s*(.*)", line)
+        if field:
+            fields[field[1]] = field[2].strip()
+    return fields, match[2]
+
+
+def check_frontmatter(folder: str, fields: dict[str, str]) -> list[str]:
+    problems = []
+    name = fields.get("name", "")
+    if name != folder:
+        problems.append(f"name is {name!r}, not its folder's")
+    if not NAME.fullmatch(name) or len(name) > MAX_NAME:
+        problems.append(f"name {name!r} isn't 1-{MAX_NAME} lowercase words joined by hyphens")
+    description = fields.get("description", "")
+    if not 1 <= len(description) <= MAX_DESCRIPTION:
+        problems.append(f"description has {len(description)} characters, not 1-{MAX_DESCRIPTION}")
+    if description[:1] in (">", "|"):
+        problems.append("description is a block: write it on one line, so its length is checked")
+    if re.search(r":\s", description) and description[:1] not in "\"'":
+        problems.append("description holds ': ' unquoted, which is invalid YAML")
+    if "license" not in fields:
+        problems.append("license is missing: a skill is installed without the repository's LICENSE")
+    for unknown in sorted(fields.keys() - FIELDS):
+        problems.append(f"{unknown!r} isn't a field of the specification")
+    return problems
+
+
+def check_files(skill: Path, body: str) -> list[str]:
+    """Links resolve inside the skill, and SKILL.md links to each bundled file."""
+    problems = []
+    linked = set()
+    for document in sorted(skill.rglob("*.md")):
+        text = body if document.name == "SKILL.md" else document.read_text()
+        for target in LINK.findall(FENCE.sub("", text)):
+            if re.match(r"[a-z]+:|#", target):
+                continue
+            path = (document.parent / target.split("#")[0]).resolve()
+            if not path.is_relative_to(skill.resolve()):
+                problems.append(f"{document.name} links outside the skill: {target}")
+            elif not path.is_file():
+                problems.append(f"{document.name} links to a missing file: {target}")
+            elif document.name == "SKILL.md":
+                linked.add(path)
+    for file in sorted(skill.rglob("*")):
+        hidden = file.name.startswith(".")
+        if file.is_file() and file.name != "SKILL.md" and not hidden and file.resolve() not in linked:
+            problems.append(f"SKILL.md doesn't link to {file.relative_to(skill)}")
+    return problems
+
+
+def check_skill_names(root: Path, names: set[str]) -> list[str]:
+    """Every `hyphenated-name` in backticks, and every skill an eval expects, is a skill here."""
+    documents = sorted([*root.glob("*.md"), *(root / "skills").rglob("*.md")])
+    problems = [
+        f"{document.relative_to(root)} names `{name}`, which isn't a skill here"
+        for document in documents
+        for name in sorted(set(HYPHENATED.findall(document.read_text())) - names)
+    ]
+    cases = json.loads((root / "evals" / "triggers.json").read_text())
+    expected = {case["skill"] for case in cases} - {None}
+    if expected != names:
+        problems.append(f"evals/triggers.json expects {sorted(expected)}, not {sorted(names)}")
+    return problems
+
+
+def check_profile(bodies: dict[str, str], template: str) -> list[str]:
+    """The skills read the same introduction, and only entries that the template defines."""
+    problems = []
+    defined = names_in(ENTRY_DEFINED, template)
+    used = set()
+    shared = {}
+    for name, body in bodies.items():
+        # an entry is used by its name in bold, or by "the profile's" and any name
+        outside = ENTRIES_USED.sub("", body)
+        mentioned = names_in(ENTRY_MENTIONED, outside) | (names_in(BOLD, outside) & defined)
+        if name != SETUP:
+            block = SHARED.search(body)
+            listed = ENTRIES_USED.search(body)
+            if block is None or listed is None:
+                problems.append(f"{name}: has no shared introduction or no list of profile entries")
+                continue
+            shared[name] = block[1]
+            entries = names_in(BOLD, listed[1])
+            for entry in sorted(mentioned - entries):
+                problems.append(f"{name}: uses the entry {entry!r} without listing it")
+            for entry in sorted((entries & defined) - mentioned):
+                problems.append(f"{name}: lists the entry {entry!r} but no step uses it")
+            mentioned |= entries
+        for entry in sorted(mentioned - defined):
+            problems.append(f"{name}: the template defines no entry {entry!r}")
+        used |= mentioned
+    for entry in sorted(defined - used):
+        problems.append(f"{SETUP}: no skill reads the entry {entry!r}")
+    if len(set(shared.values())) > 1:
+        problems.append(f"the shared introduction differs between {', '.join(sorted(shared))}")
+    return problems
+
+
+def check_lists(root: Path, names: set[str]) -> list[str]:
+    """The README and skills.sh.json list exactly the skills there are, each once."""
+    problems = []
+    config = json.loads((root / "skills.sh.json").read_text())
+    grouped = [name for group in config["groupings"] for name in group["skills"]]
+    if sorted(grouped) != sorted(names):
+        problems.append(f"skills.sh.json groups {sorted(grouped)}, not {sorted(names)}")
+    rows = re.findall(r"\[([^\]]+)\]\(skills/([^/)]+)/SKILL\.md\)", (root / "README.md").read_text())
+    if sorted(rows) != sorted((name, name) for name in names):
+        listed = [text if text == target else f"{text} -> {target}" for text, target in rows]
+        problems.append(f"README.md lists {sorted(listed)}, not {sorted(names)}")
+    return problems
+
+
+def check_reminder(root: Path) -> list[str]:
+    """The line that tells an agent to load the skills is the same wherever it is written."""
+    found = {}
+    for file in REMINDER_FILES:
+        text = re.sub(r"\s*\n[ >]*", " ", (root / file).read_text())
+        match = REMINDER.search(text)
+        if match is None:
+            return [f"{file} has no line that tells an agent to load the skills"]
+        found[file] = match[0]
+    if len(set(found.values())) > 1:
+        return [f"the line that tells an agent to load the skills differs between {', '.join(found)}"]
+    return []
+
+
+def check(root: Path) -> list[str]:
+    folders = sorted(path for path in (root / "skills").iterdir() if path.is_dir())
+    names = {folder.name for folder in folders}
+    problems = []
+    bodies = {}
+    for folder in folders:
+        file = folder / "SKILL.md"
+        parsed = read_frontmatter(file.read_text()) if file.is_file() else None
+        if parsed is None:
+            problems.append(f"{folder.name}: has no SKILL.md with frontmatter")
+            continue
+        fields, bodies[folder.name] = parsed
+        found = check_frontmatter(folder.name, fields)
+        lines = len(file.read_text().splitlines())
+        if lines >= MAX_LINES:
+            found.append(f"SKILL.md has {lines} lines, not under {MAX_LINES}")
+        found += check_files(folder, bodies[folder.name])
+        problems += [f"{folder.name}: {problem}" for problem in found]
+    template = root / "skills" / SETUP / TEMPLATE
+    if template.is_file():
+        problems += check_profile(bodies, template.read_text())
+    else:
+        problems.append(f"{SETUP}: {TEMPLATE} is missing")
+    problems += check_skill_names(root, names) + check_lists(root, names)
+    return problems + check_reminder(root)
+
+
+if __name__ == "__main__":
+    repository = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+    found = check(repository)
+    for problem in found:
+        print(problem)
+    print(f"{len(found)} problems" if found else "All skills pass.")
+    sys.exit(1 if found else 0)
