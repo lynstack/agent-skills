@@ -25,8 +25,11 @@ Read what exists before asking anything:
 - the tests: layers, helpers, fakes, a mutation tool;
 - project skills that already describe a workflow (`.claude/skills`, `.agents/skills`).
 
-Run the check command you are about to write down, if it is safe and local. A profile naming a
-command that fails misleads every later session.
+Run the check command you are about to write down, if it is safe and local: a profile naming a
+command that fails misleads every later session. Note how long a slow one takes. See also what a
+failure looks like, in a failed CI run or with a test you break and restore: a command that exits 0,
+or gives a count without naming what failed, costs each later session a hunt. Say in the entry where
+the name is found, or propose fixing the command.
 
 ## 2. Draft
 
