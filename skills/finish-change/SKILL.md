@@ -26,12 +26,14 @@ Profile entries used here: **Checks**, **Seeing it**, **Risky changes**, **Commi
 
 ## 1. Check it
 
-- Run the **Checks** that cover what changed, after the last edit, and read the output: zero tests
-  run is not a pass. Fix a failure at its cause; never disable a check or weaken a test to get past
-  it.
-- New behavior has a test that you saw fail without it.
-- If a person will see or use the result, look at it as they would (**Seeing it**). If you can't,
-  say so.
+- Run the **Checks** that cover what changed, each after the last edit that could change its result,
+  and read the output: zero tests run is not a pass. Fix a failure at its cause; never disable a
+  check or weaken a test to get past it.
+- New behavior has a test that you saw fail without it. A change meant to keep behavior (a
+  refactoring, a rename) gives the same results before and after, on inputs that reach what it
+  moved.
+- If a person will see or use the result, look at it as they would, in the build they get where that
+  differs from the development view (**Seeing it**). If you can't, say so.
 
 ## 2. Read the whole diff as a reviewer
 
@@ -42,7 +44,9 @@ diff: add `git diff <base>...HEAD`, with the branch it will merge into as the ba
   the change touched, in each form it can take (`10 MB`, `10485760`, "ten megabytes"; the sentence
   that says there is no limit). Fix what is now untrue. This is the step most often skipped.
 - **Scope**: all that was asked and nothing else; no debug output, stray file or reformatting.
-- **Names**: a caller who reads only the name and signature assumes nothing false.
+- **Names**: a caller who reads only the name and signature assumes nothing false. After a bulk
+  rename, read each new name against the body it names: a wrong one compiles and passes, and one old
+  name may have named different things.
 - **Safe to share**: no secret, personal data or private path.
 - **Cause, not symptom**: no special case, sleep or swallowed error where a shared cause should be
   fixed.
