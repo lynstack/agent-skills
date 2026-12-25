@@ -20,7 +20,7 @@ npx skills add lynstack/agent-skills
 | [finish-change](skills/finish-change/SKILL.md)                   | before a commit, or before "it's done" | run the checks, look at the result, review the whole diff and what it made untrue, report honestly                      |
 | [setup-workflow-profile](skills/setup-workflow-profile/SKILL.md) | once per project, optional             | write the project's own facts down where the other four look for them                                                   |
 
-They are short (about 600 to 800 words each, loaded only when used) and scale to the change: a typo
+They are short (about 700 to 850 words each, loaded only when used) and scale to the change: a typo
 gets a look at the diff, and a second agent reviews only what could leak data, lose it or be hard to
 undo. Each also works alone, so install only the ones you want:
 
