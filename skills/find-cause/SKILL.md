@@ -27,8 +27,9 @@ layers and where the logs are. Every later step uses this command.
 
 - **Flaky**: raise the failure rate (its seed and order, a loop, load, a held lock) until you can
   work with it. Never rerun until green.
-- **Only in CI or on another machine**: read the failed job's log, then compare versions, cache,
-  environment, OS, time zone, parallelism, files never committed.
+- **Only in CI, in the built product or on another machine**: read the failed job's log, then
+  compare versions, build settings, cache, environment, OS, time zone, parallelism, files never
+  committed.
 - **Only in production or on a device**: observe, don't experiment. Find the order of events and
   replay it in a test.
 - **Slow**: measure and profile at a stated size before believing any theory.
@@ -44,6 +45,9 @@ it next time.
 - Test one hypothesis at a time, the likeliest first, with an observation that could refute it.
   Don't try fixes to see whether the symptom goes away.
 - For a regression, `git bisect run` with your command, in a separate worktree.
+- **A failing check may be what is out of date.** If it fails on the base version too, your change
+  isn't the cause. Name the rule it assumes and test that rule alone at the lowest layer. Update the
+  check only when the rule was changed on purpose, and keep it as strict; otherwise fix the code.
 - Print no secret, and remove every temporary print.
 
 The cause is named when you can say which input triggers it, which line decides wrong, and why that
