@@ -51,6 +51,13 @@ Say in a line what you broke and which test failed. When a break fails no test, 
    or "doesn't throw".
 3. **A double does more or less than the real code**, so the test proves the double.
 
+## When behavior must stay the same
+
+A refactoring, a port or a bulk rename adds nothing to see fail. Record what the code does over many
+inputs before the change (outputs, or a hash of state over seeded runs) and require the same after.
+Prove the comparison like a test: a break in the moved code must change it. It is blind to what its
+inputs never reach, so check them against **Cases** first.
+
 ## Keep them honest
 
 - **Doubles** stand only for what you can't run: the network, a paid service, the clock. They call
