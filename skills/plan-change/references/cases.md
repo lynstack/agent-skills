@@ -8,7 +8,8 @@ questions to answer, not features to build: pass over the others without writing
 - [User interfaces](#user-interfaces)
 - [Libraries and CLIs](#libraries-and-clis)
 - [Data pipelines and jobs](#data-pipelines-and-jobs)
-- [Games and embedded programs](#games-and-embedded-programs)
+- [Games](#games)
+- [Embedded programs](#embedded-programs)
 - [Infrastructure and configuration](#infrastructure-and-configuration)
 
 ## Services and APIs
@@ -64,17 +65,41 @@ questions to answer, not features to build: pass over the others without writing
   the source.
 - **Cost**: the full history against one day; spend per run times runs.
 
-## Games and embedded programs
+## Games
 
-- **Kinds**: the weakest supported device, each input method, frame rate and screen shape; assets
-  at, just under and over their budget.
-- **State changes**: a save file from an older version; a setting changed in the middle of a scene;
-  the app sent to the background and back.
-- **Concurrency**: events in the same frame or interrupt; an object freed while something still
-  refers to it; a peer's update arriving late.
-- **Failure**: power or connection lost during a save or an update; a missing or corrupt asset.
-- **People**: readable at real size and distance; playable without relying on color or sound alone.
-- **Cost**: frame time, memory, battery, storage and download size, measured on the device.
+- **Kinds**: the weakest supported device, each input method, frame rate and screen shape; each
+  level of quality and difficulty; assets at, just under and over their budget.
+- **State changes**: a save file from an older version; an id or name that saves, scenes or data
+  files hold, renamed or removed (it compiles, and what they held is gone); a setting changed in
+  the middle of a scene; the app sent to the background and back.
+- **Concurrency**: events in the same frame; an object freed while something still refers to it; a
+  peer's update arriving late.
+- **Failure**: power or connection lost during a save; a missing or corrupt asset.
+- **Compatibility**: a random call added or moved, which shifts every later result and so each
+  replay, seed and recorded run; a number that content was tuned against (damage, price, speed),
+  measured over many runs before and after, not judged by reading; a generated or baked asset left
+  older than its source.
+- **People**: readable at real size and distance; playable without relying on color or sound alone;
+  the tutorial, tooltip and store text that still state the old rule, in each language.
+- **Cost**: frame time, memory, battery, storage and download size, measured in the build on the
+  device, not in the editor.
+
+## Embedded programs
+
+- **Kinds**: each hardware revision and sensor variant; the smallest memory; a reading at the edge
+  of its range, and none at all; a clock that was never set.
+- **State changes**: settings and data written by older firmware; a device that skipped versions; a
+  reset or a wake from sleep in the middle of an operation.
+- **Concurrency**: an interrupt between a read and its write; data shared between an interrupt and
+  the main loop; a peer's message arriving late or twice.
+- **Failure**: power lost during a write or an update, with a way back to firmware that boots; a
+  watchdog reset; a peripheral that never answers.
+- **Security**: a debug port or default credential left open; an update installed before it is
+  verified.
+- **Compatibility**: the protocol and the stored format, while devices in the field run older
+  firmware.
+- **Cost**: stack and heap at the worst case, time inside an interrupt, power for each wake, wear
+  from frequent writes to flash; measured on the device.
 
 ## Infrastructure and configuration
 
