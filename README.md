@@ -4,7 +4,8 @@
 
 Workflow skills for coding agents: plan a change, prove its tests, find the cause of a bug, and
 finish the work properly. They hold a method, not a stack, so they work for any language and any
-kind of software, with any agent that reads [Agent Skills](https://agentskills.io).
+kind of software, with any agent that reads [Agent Skills](https://agentskills.io). Two more are
+[for games](#for-games): design and review them for the people who play.
 
 ```bash
 npx skills add lynstack/agent-skills
@@ -20,9 +21,9 @@ npx skills add lynstack/agent-skills
 | [finish-change](skills/finish-change/SKILL.md)                   | before a commit, or before "it's done" | run the checks, look at the result, review the whole diff and what it made untrue, report honestly                      |
 | [setup-workflow-profile](skills/setup-workflow-profile/SKILL.md) | once per project, optional             | write the project's own facts down where the other four look for them                                                   |
 
-They are short (about 700 to 850 words each, loaded only when used) and scale to the change: a typo
-gets a look at the diff, and a second agent reviews only what could leak data, lose it or be hard to
-undo. Each also works alone, so install only the ones you want:
+The workflow skills are short (about 700 to 850 words each, loaded only when used) and scale to the
+change: a typo gets a look at the diff, and a second agent reviews only what could leak data, lose it
+or be hard to undo. Each also works alone, so install only the ones you want:
 
 ```bash
 npx skills add lynstack/agent-skills --skill find-cause
@@ -31,10 +32,30 @@ npx skills add lynstack/agent-skills --skill find-cause
 Your agent picks a skill up by itself when the work calls for it. You can also name it: "use
 plan-change for this".
 
+## For games
+
+An agent builds a mechanic or a screen that works, and still nobody knows what to do, the reward leads
+nowhere or two messages fight for one glance. These two hold a standard for that, for any genre and
+engine:
+
+| Skill                                      | Used when                                           | What it makes the agent do                                                                                                       |
+| ------------------------------------------ | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [design-game](skills/design-game/SKILL.md) | before building a mechanic, level, screen or reward | say what the player sees, chooses and gets; make room for it in attention, learning and time; decide how it will be proven wrong |
+| [review-game](skills/review-game/SKILL.md) | something can be played or seen, or testers spoke   | walk it in the player's order, doubt each finding, rank them with evidence and a fix, name what only people can judge            |
+
+Their advice is marked as research, platform rule or rule of thumb, with sources and what is disputed
+([evidence](skills/design-game/references/evidence.md)). They don't replace a playtest: `review-game`
+helps to plan one with a handful of people. To fix your game's audience, session length, pillars and
+limits once, ask your agent:
+
+> Set up the design profile for this game.
+
+No eval measures these two yet.
+
 ## Fit them to your project
 
-The skills work as they are: they read your agent guide, CI config and scripts to learn how your
-project is checked. To stop them inferring, ask your agent once:
+The workflow skills work as they are: they read your agent guide, CI config and scripts to learn how
+your project is checked. To stop them inferring, ask your agent once:
 
 > Set up the workflow profile for this project.
 

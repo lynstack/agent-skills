@@ -19,13 +19,16 @@ MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_LINES = 500
 
-# The skill that writes the profile, which the others read.
+# The skill that writes the workflow profile, which the other workflow skills read.
 SETUP = "setup-workflow-profile"
 TEMPLATE = "assets/workflow-profile.md"
+# The game skills share another introduction and read another profile.
+GAME_SKILLS = ("design-game", "review-game")
+GAME_TEMPLATE = "design-game/assets/design-profile.md"
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
-SHARED = re.compile(r"<!-- shared:learn -->\n(.*?)<!-- /shared:learn -->", re.S)
+SHARED = re.compile(r"<!-- shared:(learn|play) -->\n(.*?)<!-- /shared:\1 -->", re.S)
 HYPHENATED = re.compile(r"`([a-z]+(?:-[a-z]+)+)`")
 ENTRIES_USED = re.compile(r"Profile entries used here: (.*?)\.(?:\s|$)", re.S)
 REMINDER = re.compile(r"Load the `plan-change` skill .*? review\.")
@@ -112,8 +115,8 @@ def check_skill_names(root: Path, names: set[str]) -> list[str]:
     return problems
 
 
-def check_profile(bodies: dict[str, str], template: str) -> list[str]:
-    """The skills read the same introduction, and only entries that the template defines."""
+def check_profile(bodies: dict[str, str], template: str, writer: str) -> list[str]:
+    """The skills read the same introduction, and only entries that the writer's template defines."""
     problems = []
     defined = names_in(ENTRY_DEFINED, template)
     used = set()
@@ -128,7 +131,7 @@ def check_profile(bodies: dict[str, str], template: str) -> list[str]:
             if block is None or listed is None:
                 problems.append(f"{name}: has no shared introduction or no list of profile entries")
                 continue
-            shared[name] = block[1]
+            shared[name] = block[2]
             entries = names_in(BOLD, listed[1])
             for entry in sorted(mentioned - entries):
                 problems.append(f"{name}: uses the entry {entry!r} without listing it")
@@ -139,9 +142,21 @@ def check_profile(bodies: dict[str, str], template: str) -> list[str]:
             problems.append(f"{name}: the template defines no entry {entry!r}")
         used |= mentioned
     for entry in sorted(defined - used):
-        problems.append(f"{SETUP}: no skill reads the entry {entry!r}")
+        problems.append(f"{writer}: no skill reads the entry {entry!r}")
     if len(set(shared.values())) > 1:
         problems.append(f"the shared introduction differs between {', '.join(sorted(shared))}")
+    return problems
+
+
+def check_copies(root: Path) -> list[str]:
+    """A reference that several skills hold, as each is installed alone, is the same in all of them."""
+    first: dict[str, Path] = {}
+    problems = []
+    for file in sorted((root / "skills").glob("*/references/*.md")):
+        original = first.setdefault(file.name, file)
+        if file.read_text() != original.read_text():
+            skills = root / "skills"
+            problems.append(f"{file.relative_to(skills)} differs from {original.relative_to(skills)}")
     return problems
 
 
@@ -192,11 +207,18 @@ def check(root: Path) -> list[str]:
         found += check_files(folder, bodies[folder.name])
         problems += [f"{folder.name}: {problem}" for problem in found]
     template = root / "skills" / SETUP / TEMPLATE
+    workflow = {name: body for name, body in bodies.items() if name not in GAME_SKILLS}
     if template.is_file():
-        problems += check_profile(bodies, template.read_text())
+        problems += check_profile(workflow, template.read_text(), SETUP)
     else:
         problems.append(f"{SETUP}: {TEMPLATE} is missing")
-    problems += check_skill_names(root, names) + check_lists(root, names)
+    game = {name: body for name, body in bodies.items() if name in GAME_SKILLS}
+    game_template = root / "skills" / GAME_TEMPLATE
+    if game_template.is_file():
+        problems += check_profile(game, game_template.read_text(), GAME_SKILLS[0])
+    else:
+        problems.append(f"skills/{GAME_TEMPLATE} is missing")
+    problems += check_copies(root) + check_skill_names(root, names) + check_lists(root, names)
     return problems + check_reminder(root)
 
 

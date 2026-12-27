@@ -12,8 +12,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check import check, check_frontmatter  # noqa: E402
 
+SKILLS = [
+    "design-game", "find-cause", "finish-change", "plan-change", "prove-tests", "review-game",
+    "setup-workflow-profile",
+]
 PLAN = "skills/plan-change/SKILL.md"
+REVIEW = "skills/review-game/SKILL.md"
+GAME_TEMPLATE = "skills/design-game/assets/design-profile.md"
 TEMPLATE = "skills/setup-workflow-profile/assets/workflow-profile.md"
+
+
+def without(name):
+    return [skill for skill in SKILLS if skill != name]
+
 
 # what breaks: (file, text replaced, replacement, the problems expected)
 EDITS = {
@@ -62,11 +73,7 @@ EDITS = {
     ),
     "a skill no eval expects": (
         "evals/triggers.json", '"setup-workflow-profile"', "null",
-        [
-            "evals/triggers.json expects ['find-cause', 'finish-change', 'plan-change', "
-            "'prove-tests'], not ['find-cause', 'finish-change', 'plan-change', 'prove-tests', "
-            "'setup-workflow-profile']"
-        ],
+        [f"evals/triggers.json expects {without('setup-workflow-profile')}, not {SKILLS}"],
     ),
     "a missing file linked from a reference": (
         "skills/plan-change/references/cases.md", "](#services-and-apis)", "](services.md)",
@@ -127,34 +134,39 @@ EDITS = {
     ),
     "a skill left out of skills.sh.json": (
         "skills.sh.json", '"find-cause", ', "",
-        [
-            "skills.sh.json groups ['finish-change', 'plan-change', 'prove-tests', "
-            "'setup-workflow-profile'], not ['find-cause', 'finish-change', 'plan-change', 'prove-tests', "
-            "'setup-workflow-profile']"
-        ],
+        [f"skills.sh.json groups {without('find-cause')}, not {SKILLS}"],
     ),
     "a skill grouped twice": (
         "skills.sh.json", '"find-cause", ', '"find-cause", "find-cause", ',
-        [
-            "skills.sh.json groups ['find-cause', 'find-cause', 'finish-change', 'plan-change', "
-            "'prove-tests', 'setup-workflow-profile'], not ['find-cause', 'finish-change', 'plan-change', "
-            "'prove-tests', 'setup-workflow-profile']"
-        ],
+        [f"skills.sh.json groups {sorted([*SKILLS, 'find-cause'])}, not {SKILLS}"],
     ),
     "an old name on a README link": (
         "README.md", "[find-cause](", "[debugging](",
-        [
-            "README.md lists ['debugging -> find-cause', 'finish-change', 'plan-change', "
-            "'prove-tests', 'setup-workflow-profile'], not ['find-cause', 'finish-change', 'plan-change', "
-            "'prove-tests', 'setup-workflow-profile']"
-        ],
+        [f"README.md lists {['debugging -> find-cause', *without('find-cause')]}, not {SKILLS}"],
     ),
     "a skill left out of the README": (
         "README.md", "](skills/find-cause/SKILL.md)", "](skills)",
-        [
-            "README.md lists ['finish-change', 'plan-change', 'prove-tests', 'setup-workflow-profile'], "
-            "not ['find-cause', 'finish-change', 'plan-change', 'prove-tests', 'setup-workflow-profile']"
-        ],
+        [f"README.md lists {without('find-cause')}, not {SKILLS}"],
+    ),
+    "a shared introduction edited in one game skill": (
+        REVIEW, "The game's own documents win", "The game's documents win",
+        ["the shared introduction differs between design-game, review-game"],
+    ),
+    "a game skill without its introduction": (
+        REVIEW, "<!-- shared:play -->", "",
+        ["review-game: has no shared introduction or no list of profile entries"],
+    ),
+    "an entry the design profile doesn't define": (
+        REVIEW, "used here: **Players**", "used here: **Mood**, **Players**",
+        ["review-game: the template defines no entry 'Mood'"],
+    ),
+    "a design profile entry no game skill reads": (
+        GAME_TEMPLATE, "- **Never**: [what", "- **Mood**: [how]\n- **Never**: [what",
+        ["design-game: no skill reads the entry 'Mood'"],
+    ),
+    "a copied reference edited in one skill": (
+        "skills/review-game/references/evidence.md", "# Evidence\n", "# Proof\n",
+        ["review-game/references/evidence.md differs from design-game/references/evidence.md"],
     ),
 }
 
@@ -237,6 +249,15 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(
             check(self.root), ["setup-workflow-profile: assets/workflow-profile.md is missing"]
         )
+
+    def test_a_missing_design_profile(self):
+        (self.root / GAME_TEMPLATE).unlink()
+        self.replace(
+            "skills/design-game/SKILL.md",
+            "[assets/design-profile.md](assets/design-profile.md)",
+            "the template",
+        )
+        self.assertEqual(check(self.root), [f"{GAME_TEMPLATE} is missing"])
 
     def test_the_command_fails_only_on_a_problem(self):
         command = [sys.executable, ROOT / "scripts" / "check.py", self.root]

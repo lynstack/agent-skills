@@ -9,6 +9,11 @@ request, what the skill made it do, and what it should have done.
   script in Bash. What is true of one language or one kind of software goes in a reference file that
   the agent reads only when it applies. What is true of one project belongs in that project's
   workflow profile.
+- **Games are the one exception**: `design-game` and `review-game` serve one kind of software, whose
+  users an agent understands least. They hold for any genre, engine and platform; what is true of one
+  game belongs in that game's design profile. Another such group needs its own discussion first.
+- **Say how sure a claim is.** Research, a platform's rule and a rule of thumb are told apart, with
+  the source in `references/evidence.md`. Open the source before you add or change a number.
 - **Only what an agent wouldn't do anyway.** A description costs tokens in every session, a body
   each time it loads, and a step costs far more than its words, as the agent carries it out. A rule
   earns its place by a mistake it prevents. Current models get small tasks right without any skill,
@@ -30,9 +35,9 @@ uvx --from skills-ref agentskills validate skills/<name>
 ```
 
 `check.py` needs Python 3.9 or later and nothing else. Beyond the specification, it keeps the parts
-that depend on each other in step: the introduction the skills share, the profile entries they read,
-the names they call each other by, the line that tells an agent to load them, and the lists in
-`README.md`, `skills.sh.json` and `evals/`.
+that depend on each other in step: the introductions the skills share, the profile entries they read,
+the references they hold copies of, the names they call each other by, the line that tells an agent
+to load them, and the lists in `README.md`, `skills.sh.json` and `evals/`.
 
 To try the skills in a project, install them from your copy: `npx skills add ../agent-skills`.
 

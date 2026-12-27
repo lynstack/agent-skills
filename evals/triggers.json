@@ -106,5 +106,45 @@
   {
     "request": "people who leave a team must not see its files anymore, build that",
     "skill": "plan-change"
+  },
+  {
+    "request": "our platformer needs a double jump, how should it work?",
+    "skill": "design-game"
+  },
+  {
+    "request": "add a daily quest screen to the game",
+    "skill": "design-game"
+  },
+  {
+    "request": "Level 4 feels like a slog. Come up with a better boss for it before we build anything.",
+    "skill": "design-game"
+  },
+  {
+    "request": "write down who our game is for and what it never does, so every session knows",
+    "skill": "design-game"
+  },
+  {
+    "request": "here are screenshots of the first five minutes of my game, what would confuse a new player?",
+    "skill": "review-game"
+  },
+  {
+    "request": "my brother tried the game and gave up in the second world, he said it was too hard. what do we do with that?",
+    "skill": "review-game"
+  },
+  {
+    "request": "I want three friends to try the prototype on Saturday, what should I watch for?",
+    "skill": "review-game"
+  },
+  {
+    "request": "the game crashes when I pause during a boss fight",
+    "skill": "find-cause"
+  },
+  {
+    "request": "which frame rate does our game run at on an iPad?",
+    "skill": null
+  },
+  {
+    "request": "save games from version 1 must still load after we add the inventory",
+    "skill": "plan-change"
   }
 ]
