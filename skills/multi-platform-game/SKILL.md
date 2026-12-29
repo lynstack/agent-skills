@@ -1,6 +1,6 @@
 ---
 name: multi-platform-game
-description: Make one game work well on phones, tablets, computers, handhelds and TVs, with touch, mouse and keys, and gamepads. Use this when porting a game or adding a platform, when adding or fixing gamepad or controller support, button prompts, menu navigation without a pointer or changeable buttons, when a layout breaks on a tablet, a notch, a wide or resized window, when a build fails for only one platform, and for what differs in the app's life, such as pause, the back button and vibration. Details are for Unity 6 with the Input System, on iOS, Android, Mac and Steam Deck. Not for frame rate, not for ads or achievements, and not for deciding what a screen should say.
+description: Make one game work well on phones, tablets, computers, handhelds and TVs, with touch, mouse and keys, and gamepads. Use this when porting a game or adding a platform, when adding or fixing gamepad or controller support, button prompts, menu navigation without a pointer or changeable buttons, when a layout breaks on a tablet, a notch, a wide or resized window, when a build fails for only one platform, when choosing or raising the minimum OS version, chip or memory, and for what differs in the app's life, such as pause, the back button and vibration. Details are for Unity 6 with the Input System, on iOS, Android, Mac and Steam Deck. Not for frame rate, not for ads or achievements, and not for deciding what a screen should say.
 license: MIT
 ---
 
@@ -24,6 +24,11 @@ One line for each platform the game is meant for: its inputs, the smallest and t
 eyes are, what it lacks (a pointer, vibration, a quit button, a second stick), and who can try it on a real one.
 Ask the user for what you can't tell. Consoles have rules that only licensed developers may read: say so, and don't
 guess them.
+
+Add the **oldest system and the weakest device**. The engine's minimum says that the game starts there, not that it can be
+played. On the App Store a required chip can't be added after the first release, so this is settled before it.
+[references/requirements.md](references/requirements.md) has how to choose, what each store allows, and how to read it in a
+finished build.
 
 ## 2. Keep the differences in one place
 

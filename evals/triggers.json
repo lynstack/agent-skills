@@ -188,6 +188,10 @@
     "skill": "multi-platform-game"
   },
   {
+    "request": "which Android version and which iPhones should our game still support?",
+    "skill": "multi-platform-game"
+  },
+  {
     "request": "what is the difference between XInput and DirectInput?",
     "skill": null
   },
