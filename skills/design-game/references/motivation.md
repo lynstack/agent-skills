@@ -88,6 +88,10 @@
 - A session has a length that suits **Session** in the profile. Don't stretch it: over time that
   reads as waste.
 
+- Changing a game that people play: say before the update what changes and why, make large changes at
+  times they can expect, and don't weaken what they love until something else is as good. Mistakes that
+  break the game are mended at once (T: Diablo IV, promised after a patch that players hated).
+
 ## What we don't do
 
 People should stay because it is good, and be glad of it afterwards. Test each feature that touches

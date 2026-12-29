@@ -99,7 +99,10 @@ sign is a reason to look closer, not yet a finding. Names in brackets point to
 - A goal that everybody meets by itself, or that nearly nobody does, though the game treats it like
   its neighbors.
 - Something earned, opened or ready that a later version or a grown list closes again.
-- An option or item that is never the best choice, or always.
+- An option or item that is never the best choice, or always. Ask for whom: what is too strong for
+  experts may be right for beginners. Where nobody plays against anybody, options may differ in
+  strength as long as each is somebody's favorite.
+- A dull way to win that is also the safest: waiting, circling, repeating one easy level.
 
 ## Shut out: access and languages
 

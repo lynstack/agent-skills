@@ -54,6 +54,20 @@ Also for notes that somebody else took, or a line such as "my sister found it to
    thirty fixes had to be fixed again (RITE).
 5. Keep the notes with the version, the kind of person and what was changed because of them.
 
+## Read the numbers
+
+Counting what players do answers a question that you bring; it doesn't raise one, and it never says how
+something feels.
+
+- **Two numbers for each option** say most: how often it is taken when it is offered, and how often it is
+  there when somebody wins (Slay the Spire). Rarely taken: weak, dull or not understood, so ask. Nearly always
+  among the winners: too strong.
+- **Early numbers mislead.** People get better with a new thing over their first games, by several points of
+  win rate even with an easy one (Riot, balance). Wait, or compare people with equal practice.
+- **A good first week proves little.** One big maker saw 38 % come back on day 7 in a test with more than
+  140,000 players, and after the release people behaved otherwise (Supercell). Test long play before you
+  promise yourself anything.
+
 ## Who can judge what
 
 | Code or a bot shows | A model may suggest, a person confirms | Only people show |

@@ -73,6 +73,20 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
 - **Burgun**. Practice *(text)*, **contested**. Prefer chance before the decision to chance after it.
   <https://www.gamedeveloper.com/design/randomness-and-game-design>. A test with 18 people found the
   opposite, <https://arxiv.org/abs/2107.08437>
+- **Hayashida**. Practice *(text, interview)*. One idea to a level, in four steps after the way of
+  comics in four pictures; watches faces and uses no questionnaires. 2012,
+  <https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director>
+- **Johnson**. Practice *(text)*. Players look for the best result at the least risk, even where that
+  spoils the game for them. <https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/>
+- **Rosewater 2014**. Practice *(text)*. Depth that beginners don't see, in simple cards.
+  <https://magic.wizards.com/en/news/making-magic/lenticular-design-2014-03-31>
+- **Kasavin**. Practice *(text, interview)*. God Mode in Hades: 20 % less damage, 2 more after each death,
+  80 at most. <https://www.inverse.com/gaming/hades-god-mode-interview>
+- **Thorson**. Practice *(text, interview)*. What Celeste changed in its Assist Mode, and why. 2019,
+  <https://www.vice.com/en/article/celeste-assist-mode-change-and-accessibility>
+- **King**. Practice *(report)*. Time to abandon and time to pass a level of Candy Crush Saga. Its
+  hardest early level earned the most and also drove the most people away.
+  <https://mobilegamer.biz/how-king-defines-a-good-candy-crush-saga-level-and-why-it-constantly-prunes-the-bad-ones/>
 
 ## Rewards and effects
 
@@ -117,6 +131,10 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
 - **GameAnalytics**. A vendor's data, not reviewed *(text)*. 11,600 mobile games in 2024: about 18 %
   back on day 1 at the median (read off a chart), 3.4 to 3.9 % on day 7. The report on 2025: sessions
   of 3.1 to 3.5 minutes at the median. <https://gameanalytics.com>
+- **Rosewater 2016**. Practice *(text)*. Beginners didn't attack with the strongest creatures, for fear of
+  losing them. <https://magic.wizards.com/en/news/making-magic/twenty-years-twenty-lessons-part-3-2016-06-13>
+- **Portal**. Practice *(text)*. A puzzle that stopped testers was understood after two easier rooms
+  before it. <https://www.gamedeveloper.com/design/thinking-with-portals-creating-valve-s-new-ip>
 
 ## Attention and memory
 
@@ -154,6 +172,10 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
 - **W3C**. Guideline *(text)*, citing IBM. From English to other European languages: up to 10
   characters grow to 200 to 300 %, over 70 to 130 %.
   <https://www.w3.org/International/articles/article-text-size>
+- **Overwatch**. Practice *(report)*. The sound mix follows who looks at the player, shoots and is near.
+  2016, <https://www.pcgamer.com/how-overwatch-uses-sound-to-pinpoint-threats-you-cant-see/>
+- **Riot, clarity**. Practice *(text)*. How much an effect may draw the eye, by its weight and by whether it
+  can be dodged. 2021, <https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/>
 
 ## Response, warning, forgiveness
 
@@ -212,6 +234,9 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
   <https://gameaccessibilityguidelines.com/basic/>
 - **WCAG 2.3.1**. Rule for the web *(text)*. No more than three flashes in a second, unless small or
   faint. <https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html>
+- **Gallant**. Practice *(text)*, on The Last of Us Part II. A helper for blind players that was too
+  generous, and two aids that had to be parted.
+  <https://gangles.ca/2021/12/31/accessibility-as-a-frontier/>
 
 ## Money and fairness
 
@@ -234,6 +259,8 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
 - **FTC, Epic**. Settlement of allegations, December 2022 *(text)*. 245 million dollars for refunds, in
   part over buttons that charged at one confusing press.
   <https://www.ftc.gov/news-events/news/press-releases/2022/12/fortnite-video-game-maker-epic-games-pay-more-half-billion-dollars-over-ftc-allegations>
+- **Diablo IV**. Promises of its makers after a patch that players hated, 2023 *(report)*. Whether they
+  worked isn't shown. <https://www.pcgamer.com/diablo-4-nerfs-patch-1-1-campfire-chat-livestream>
 
 ## Reviews and playtests
 
@@ -263,6 +290,18 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
 - **Questionnaires**. Finding *(abstracts)*. The GEQ's seven factors weren't supported with 633 people:
   Law and others 2018, <https://doi.org/10.1145/3242671.3242683>. The miniPXI has 11 items, each only
   moderately reliable: Haider and others 2022, <https://doi.org/10.1145/3549507>
+- **Slay the Spire**. Practice *(text, interview)*. Balance by how often a card is picked and how often it
+  is in winning decks, then by feel.
+  <https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder>
+- **Riot, balance**. A maker's data *(text)*, 2019 and 2020. Win rates rise over the first games with a new character:
+  <https://www.leagueoflegends.com/en-us/news/dev/dev-balancing-new-champions/>. Too strong if so for any
+  group of players, too weak only if for all:
+  <https://www.leagueoflegends.com/en-us/news/dev/dev-champion-balance-framework/>
+- **Supercell**. A maker's data *(text)*. Squad Busters in tests and after release.
+  <https://supercell.com/en/news/the-best-games-havent-been-made-yet/>
+- **Prototypes**. Practice. A clear question that can be answered with no: Gingold, Hecker *(report)*,
+  <https://www.gamedeveloper.com/game-platforms/migs-keynote-gingold-hecker-on-i-spore-i-prototyping>.
+  Playable from start to end before polish: Yu *(text)*, <https://derekyu.com/makegames/deathloops.html>
 
 ## Bots and models as judges
 

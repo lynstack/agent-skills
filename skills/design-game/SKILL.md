@@ -86,7 +86,9 @@ For each thing the design depends on, write what would show it wrong, and who ca
 
 Put every tunable number where it can be changed without touching code, and mark those you made up.
 Build the riskiest part first, as roughly as it can still be judged: plain shapes for a mechanic, one
-picture on the smallest screen for a page.
+picture on the smallest screen for a page. A prototype answers one question that could be answered with
+no; leave out whatever doesn't bear on it. For a whole game, get it playable from start to end before you
+polish any part, since pace and variety can't be judged sooner, and expect to throw ideas away.
 
 ## 5. Say it, then build it
 

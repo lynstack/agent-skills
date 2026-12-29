@@ -51,6 +51,9 @@ practice, **I** an inference made here. Names point to [evidence.md](evidence.md
 - Mark what matters by color, motion, size or direction, which the eye finds without searching (F:
   Wolfe), and by one more cue, since about 8 % of men of European descent confuse red and green (F:
   Birch).
+- When much happens at once, rank by threat to this player, not by size: raise the sound of whoever aims
+  at them and lower the rest (T: Overwatch). What can be dodged stands out, and what can't be
+  doesn't look as if it could (T: Riot, clarity).
 - One signal, one meaning, in the world, on the map, in menus and in sound.
 - Scale feedback to how well the action went. Praise for everything tells nothing (F: Kao 2024).
 - Look at each icon and pattern at its smallest size and turned round, with fresh eyes: what else
@@ -58,13 +61,17 @@ practice, **I** an inference made here. Names point to [evidence.md](evidence.md
 
 ## Hints and tutorials
 
-- Can they find it out by trying, in safety? Then don't teach it. In a complex game, hints at the
+- Can they find it out by trying, in safety? Then don't teach it, but check that they do try: beginners
+  avoid a move that looks dangerous, however good it is. Then make its first use part of the way
+  (T: Rosewater 2016). In a complex game, hints at the
   moment of need gave 29 % more play time; in two simple games tutorials gained nothing (F: Andersen).
 - Teach in this order: the need arises, one short line says why and what, the hand does it, the
   result shows, the hint goes. Attach it to the control or thing it speaks of (F: Kao 2021).
 - About eight words on screen (T: Fan), at most three new things in mind (T: Hodent). No text to read
   while something attacks: slow the world, wait, or leave it out. Reading and reacting compete (F:
   Pashler).
+- Where testers get stuck, look for two new things in one step, and give each a room of its own before
+  you write a hint (T: Portal).
 - Only for whoever needs it: skip it once done, bring it back when somebody is stuck. Don't lock the
   other controls to force attention (F: Andersen).
 - One hint at a time, over the whole game. Give all hints one queue with priorities, or two features
@@ -113,5 +120,6 @@ color blindness and subtitles (guideline: Game Accessibility Guidelines).
 - Text can grow to 200 %. Speech has subtitles from the first scene on, with who speaks, at most two
   lines.
 - Separate volumes. Playable without sound.
+- Each kind of help has its own switch: who needs one is often disturbed by another (T: Gallant).
 - At most three flashes in a second (P: WCAG 2.3.1).
 - Losing the app's focus pauses the game, and progress is saved as it is made (P: Apple).

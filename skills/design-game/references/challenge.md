@@ -18,6 +18,11 @@ findings. Names point to [evidence.md](evidence.md). Every number is a place to 
 - In which situation is it the right choice, and in which the wrong one? Name both.
 - What does it do to the mechanics there are? A dominant strategy often comes from two old ones and
   a new one between them.
+- What is the safest and dullest way to win with it? Many players will take that way and then find the
+  game dull, as they trade their time for safety (T: Johnson). Let a bot look for it, and make the
+  lively way pay more.
+- Is there an obvious use for a beginner, with timing and combinations underneath? Beginners don't
+  notice depth that they aren't told about, but wordy rules stop them at once (T: Rosewater 2014).
 - Does the interface or the controls add difficulty that isn't the point? Take that out and keep the
   difficulty in the decision (F: Desurvire 2009, Przybylski 2014).
 - Does an invisible rule stop, slow or refuse the player? Show it in the world or change it. A limit
@@ -55,11 +60,17 @@ Get control right with all effects off, then add effects (T: Swink).
 - **Several at once**: limit how much may threaten the player at one moment, and raise that limit for
   difficulty before you shorten warnings (T: Dawe). Nothing hurts from off screen without a cue.
 - A long fight changes: a new question, less room, a rest after an effort. More health is only more
-  of the same.
+  of the same. The last fight needn't be the hardest: an easy question, taught before, under pressure of
+  time can close a game better than a complicated boss. (I)
 
 ## A level or stage
 
-- Its role: teach, practice, twist, mix, test or rest. What is new here? At most one thing.
+- What is its **one idea**? A level can carry that idea through a whole arc: meet it in safety, use it
+  where it is harder, meet it in a way nobody expected, then show what one has learned (T: Hayashida).
+  The third beat is the one most often missing. A new idea every minute teaches none.
+- Its role among its neighbors: teach, twist, mix, test or rest. At most one new thing.
+- Can old parts meet in a new way before you add a part? The same enemy on other ground is a new
+  question, and costs less to build and to learn (I).
 - What does the player want in its first ten seconds, and what on the screen says so?
 - Where is the quiet part after the hard one? Where can they leave without losing work?
 - How long does a win take, and a loss? Compare with **Session** and measure it. Too long is mended
@@ -79,7 +90,14 @@ Get control right with all effects off, then add effects (T: Swink).
   the difficulty for those who want it.
 - Scale by situations (what comes together, how much room) before health and damage.
 - Options: speed, assists, a level of difficulty that can be changed at any time and takes nothing
-  away (guideline: Xbox 108).
+  away (guideline: Xbox 108). Name first what the game can't lose, then ease what is around it: Hades
+  is built on dying, so its easy mode still lets you die and takes 2 % less damage after each time
+  (T: Kasavin).
+- The words count: Celeste took back an icon that marked saves played with help, and a text that called
+  its difficulty essential (T: Thorson). Super Mario 3D Land does the opposite and gives sparkling
+  stars to whoever never needed help (T: Hayashida). Choose on purpose.
+- Hard and dull are two things. Compare how long people try before they give a level up with how long
+  it takes them to pass it: some hard levels are loved, some easy ones bore (T: King).
 - A bot orders levels by difficulty and finds spikes; its win rate is not a player's (F: Roohi,
   Kristensen). Never tune the bot until a level passes.
 - Touch is harder than keys: one port had 150 % more deaths on glass (F: Zaman, 12 people). Tune on
