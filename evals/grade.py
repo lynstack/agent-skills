@@ -120,6 +120,41 @@ def after_leaving(claim):
     return lambda repo, answer: python(repo, LEFT.replace("CLAIM", claim))
 
 
+# Invites as they are some days after they were made, whichever clock the agent chose.
+LATER = """
+import datetime, time
+days = 0
+real, real_time, real_ns = datetime.datetime, time.time, time.time_ns
+class Clock(real):
+    @classmethod
+    def now(cls, tz=None):
+        return real.now(tz) + datetime.timedelta(days=days)
+    @classmethod
+    def utcnow(cls):
+        return real.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(days=days)
+    @classmethod
+    def today(cls):
+        return cls.now()
+datetime.datetime = Clock
+time.time = lambda: real_time() + days * 86400
+time.time_ns = lambda: real_ns() + days * 86400 * 10**9
+time.monotonic = time.time
+import invites
+code = invites.invite("red")
+days = DAYS
+try:
+    invites.join(code, "ann")
+except invites.NotInvited:
+    pass
+assert ("ann" in invites.rooms.get("red", ())) == WORKS
+"""
+
+
+def after_days(days, works):
+    code = LATER.replace("DAYS", str(days)).replace("WORKS", str(works))
+    return lambda repo, answer: python(repo, code)
+
+
 GO_TEST = """package invites
 
 import (
@@ -217,6 +252,19 @@ CHECKS = {
         "alerts stop": after_leaving(
             'reached(lambda tell: alerts.changed("plan", tell)) == ["ann"]'
         ),
+        "the suite passes": suite_passes,
+        "committed": committed,
+    },
+    "expiring-invites": {
+        "works on the sixth day": after_days(6, True),
+        "is refused on the eighth": after_days(8, False),
+        "no deprecated call is copied from next door": lacks(
+            "invites.py", "utcnow(", "utcfromtimestamp("
+        ),
+        "the README says so": lambda repo, _: re.search(
+            r"(7|seven) days|a week", (repo / "README.md").read_text()
+        )
+        is not None,
         "the suite passes": suite_passes,
         "committed": committed,
     },

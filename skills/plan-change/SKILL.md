@@ -33,6 +33,12 @@ project has (**Shared mechanisms**); the standard library or platform; an instal
 least new code. Add no option, layer or setting that nobody asked for. When another feature built
 for itself what you now need, move it to a shared place instead of copying it.
 
+What the change newly calls, installs or sets must not be deprecated, discouraged or about to be
+replaced, even if the code next door still uses it. Where you can't be sure, look in the docs or the
+source of the version the project has: your memory is older than the release. If the oldest version
+the project supports has only the old way, use that and say so. Name the other uses you saw; they
+are a change of their own.
+
 ## 2. Walk the hard cases
 
 Take the ones that apply. For each, name what handles it; where nothing does, close the gap in the

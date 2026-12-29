@@ -44,7 +44,9 @@ it next time.
   Follow the value hop by hop from where it is made to where it shows wrong.
 - Test one hypothesis at a time, the likeliest first, with an observation that could refute it.
   Don't try fixes to see whether the symptom goes away.
-- For a regression, `git bisect run` with your command, in a separate worktree.
+- For a regression, `git bisect run` with your command, in a separate worktree. If it came with an
+  upgrade, or with no change of yours, compare the versions that were installed, then read the changelog
+  between them for what was deprecated, removed or given another default.
 - **A failing check may be what is out of date.** If it fails on the base version too, your change
   isn't the cause. Name the rule it assumes and test that rule alone at the lowest layer. Update the
   check only when the rule was changed on purpose, and keep it as strict; otherwise fix the code.

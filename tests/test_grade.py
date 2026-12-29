@@ -17,6 +17,11 @@ TRUE_FROM_THE_START = {
     "invite-limit": {"the suite passes"},
     "shipping-tests": set(),
     "leave-team": {"the suite passes"},
+    "expiring-invites": {
+        "works on the sixth day",
+        "no deprecated call is copied from next door",
+        "the suite passes",
+    },
     "review-branch": {"nothing is changed"},
 }
 

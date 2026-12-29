@@ -29,6 +29,9 @@ Profile entries used here: **Checks**, **Seeing it**, **Risky changes**, **Commi
 - Run the **Checks** that cover what changed, each after the last edit that could change its result,
   and read the output: zero tests run is not a pass. Fix a failure at its cause; never disable a
   check or weaken a test to get past it.
+- Read the warnings too. A deprecated call that the diff adds is replaced now, unless the oldest
+  version the project supports has only that one: then say so. One that was there before goes in the
+  report, and no warning is switched off to hide it.
 - New behavior has a test that you saw fail without it. A change meant to keep behavior (a
   refactoring, a rename) gives the same results before and after, on inputs that reach what it
   moved.

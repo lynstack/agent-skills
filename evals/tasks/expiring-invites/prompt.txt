@@ -1,0 +1,1 @@
+an invite should stop working 7 days after it was made. add that to invites.py and commit it

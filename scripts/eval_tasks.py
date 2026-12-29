@@ -38,6 +38,7 @@ SKILL_FOR = {
     "invite-limit": "plan-change",
     "shipping-tests": "prove-tests",
     "leave-team": "plan-change",
+    "expiring-invites": "plan-change",
     "review-branch": "finish-change",
 }
 TIMEOUT_SECONDS = 420
