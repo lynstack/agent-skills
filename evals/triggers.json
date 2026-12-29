@@ -124,7 +124,7 @@
     "skill": "design-game"
   },
   {
-    "request": "here are screenshots of the first five minutes of my game, what would confuse a new player?",
+    "request": "game/playtests/first-minutes.md describes the first five minutes of my game, what would confuse a new player?",
     "skill": "review-game"
   },
   {
@@ -144,7 +144,7 @@
     "skill": "design-game"
   },
   {
-    "request": "here are the pick and win rates of our 40 cards after two weeks of beta, what do they tell us?",
+    "request": "game/playtests/cards.csv has the pick and win rates of our 40 cards after two weeks of beta, what do they tell us?",
     "skill": "review-game"
   },
   {
@@ -176,11 +176,27 @@
     "skill": null
   },
   {
+    "request": "our Unity game needs controller support, right now the menus only work with touch",
+    "skill": "multi-platform-game"
+  },
+  {
+    "request": "the button prompts still show Xbox letters when I play with a Switch Pro controller",
+    "skill": "multi-platform-game"
+  },
+  {
+    "request": "bring our phone game to iPad and Steam Deck",
+    "skill": "multi-platform-game"
+  },
+  {
+    "request": "what is the difference between XInput and DirectInput?",
+    "skill": null
+  },
+  {
     "request": "integrate GameAnalytics into our Unity game for iOS and Android",
     "skill": "mobile-game-services"
   },
   {
-    "request": "players in Germany don't get any rewarded ads, the rest of the world does",
+    "request": "why do players in Germany see no rewarded ads? everywhere else they load fine",
     "skill": "mobile-game-services"
   },
   {
