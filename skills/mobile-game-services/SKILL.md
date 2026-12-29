@@ -1,6 +1,6 @@
 ---
 name: mobile-game-services
-description: Add, update, fix or remove outside services in a mobile game - analytics, ads, consent, achievements, leaderboards, the prompt for a rating. Use this when events, ads, sign-in or the rating card don't show up, when an SDK still sends after a player said no, when deciding whom to ask for consent, and when filling in the privacy label or Data safety for a store. Covers GameAnalytics, AdMob, Game Center, Google Play Games and in-app review, in Unity for iOS and Android. Not for choosing which events or rewards a game should have, and not for a game's own server.
+description: Add, update, fix or remove outside services in a mobile game - analytics, ads, consent, achievements, leaderboards, the prompt for a rating. Use this when events, ads, sign-in or the rating card don't show up, for everybody or only in some countries, accounts or phones, when an SDK still sends after a player said no, when deciding whom to ask for consent, and when filling in the privacy label or Data safety for a store. Covers GameAnalytics, AdMob, Game Center, Google Play Games and in-app review, in Unity for iOS and Android. Not for choosing which events or rewards a game should have, and not for a game's own server.
 license: MIT
 ---
 

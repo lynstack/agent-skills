@@ -3,9 +3,10 @@
 
 Usage: python3 scripts/eval_triggers.py [--model MODEL] [--runs N] [--only TEXT]
 
-Runs the `claude` command once per request and run, on your own account, in a temporary project
-with this repository's skills and none of yours. A run ends at the first skill it loads, and it may
-read files but not change them. Exits 1 when a request picks another skill in half its runs or more.
+Runs the `claude` command once per request and run, on your own account, in a copy of
+evals/project with this repository's skills and none of yours. A run ends at the first of
+them that it loads, and it may read files but not change them. Exits 1 when a request picks another
+skill in half its runs or more.
 """
 
 from __future__ import annotations
@@ -26,7 +27,11 @@ PARALLEL_RUNS = 5
 
 
 def first_skill(lines) -> str | None:
-    """The first skill loaded in a stream of `claude` events, or None when it ends without one."""
+    """The first of our skills loaded in a stream of `claude` events, or None when it ends without one.
+
+    Claude Code has skills of its own, such as `run`, and those are neither right nor wrong here.
+    """
+    ours = {folder.name for folder in (ROOT / "skills").iterdir()}
     for line in lines:
         event = json.loads(line)
         if event.get("type") == "result" and event.get("is_error"):
@@ -34,20 +39,21 @@ def first_skill(lines) -> str | None:
         if event.get("type") != "assistant":
             continue
         for block in event["message"]["content"]:
-            if block.get("type") == "tool_use" and block["name"] == "Skill":
+            if block.get("type") != "tool_use" or block["name"] != "Skill":
+                continue
+            if block["input"]["skill"] in ours:
                 return block["input"]["skill"]
     return None
 
 
 def make_project(folder: Path) -> None:
-    """A small Git repository with the skills committed and a change to its code that isn't."""
+    """A Git repository that has what the requests speak of, with the skills committed and a change that isn't."""
+    shutil.copytree(ROOT / "evals" / "project", folder, dirs_exist_ok=True)
     shutil.copytree(ROOT / "skills", folder / ".claude" / "skills")
-    (folder / "README.md").write_text("# Shop\n\nOrders, prices and their export.\n")
-    prices = folder / "prices.py"
-    prices.write_text("def total(prices):\n    return sum(prices)\n")
     identity = ["-c", "user.name=Eval", "-c", "user.email=eval@example.com"]
     for arguments in (["init"], ["add", "."], [*identity, "commit", "-m", "Add the shop"]):
         subprocess.run(["git", *arguments], cwd=folder, check=True, capture_output=True)
+    prices = folder / "prices.py"
     prices.write_text("def total(prices, discount=0):\n    return sum(prices) - discount\n")
 
 

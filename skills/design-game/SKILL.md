@@ -1,6 +1,6 @@
 ---
 name: design-game
-description: Design what players will see, do and feel before it is built, in any genre and engine. Use this when adding or changing a mechanic, level, mission, enemy, boss, weapon, control, HUD, menu, page layout, tutorial, difficulty, reward, progression, economy or session length in a game, when planning a new game, and when asked for fresh ideas, or how to make a game less repetitive, clearer, fairer, better looking on its screens or easier to start. It also writes a game's design profile, which fixes its audience, session, pillars and limits. Not for judging what is already built, not for a game's code structure, saves or performance, and not for a bug.
+description: Design what players will see, do and feel before it is built, in any genre and engine. Use this when adding or changing a mechanic, level, mission, enemy, boss, weapon, control, HUD, menu, page layout, tutorial, difficulty, reward, progression, economy or session length in a game, when one of its pages looks ugly, cluttered or confusing, even if only the layout is to change, when planning a new game, and when asked for fresh ideas, or how to make a game less repetitive, clearer, fairer or easier to start. It also writes a game's design profile, which fixes its audience, session, pillars and limits. Not for judging what is already built or what testers said about it, not for a game's code structure, saves or performance, and not for a bug.
 license: MIT
 ---
 

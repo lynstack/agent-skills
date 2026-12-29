@@ -32,4 +32,5 @@ Facts about this project for the workflow skills (`plan-change`, `prove-tests`, 
   in the game skills. A reference file of the same name in two skills, such as `evidence.md`, is one
   text: edit one and copy it. `scripts/check.py` keeps both identical.
 - **Tests**: `tests/test_check.py`, one table entry for each rule of `check.py`. No mutation
-  tool. The tasks in `evals/tasks` carry traps on purpose: don't fix their code or docs.
+  tool. The tasks in `evals/tasks` and the code in `evals/project` are
+  wrong on purpose: don't fix them.

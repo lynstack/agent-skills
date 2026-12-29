@@ -1,0 +1,5 @@
+{
+  "name": "shop",
+  "scripts": { "dev": "vite web" },
+  "dependencies": { "react": "19.0.0", "vite": "7.0.0" }
+}

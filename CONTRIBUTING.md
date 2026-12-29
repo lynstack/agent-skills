@@ -45,6 +45,8 @@ in `references/evidence.md`: open the source before you add or change a number.
   *likely* for an explanation that nobody proved. Say what was never tried, most of all a real
   device, a release build and the store.
 - **A number is an example**, from one device and one scene. Say so, and say how to measure it again.
+- **Code is run, not only read.** Before a sample goes in or changes, compile it exactly as it stands in the
+  page, against the versions named there, and run what can run without the device. Say in the page what that was.
 - **When something changed**: test the lesson again, then correct it and its `**Verified on:**`. Remove
   a workaround that a release made needless. Never raise a version you didn't test.
 
@@ -87,7 +89,9 @@ python3 scripts/eval_tasks.py --models sonnet,opus --runs 3
 ```
 
 Run the first when you change a description: does the agent still pick the right skill for each
-request in `evals/triggers.json`? Run the second when you change what a skill tells the agent to do.
+request in `evals/triggers.json`? The requests are made in a copy of `evals/project`, a shop with a small game:
+when a new one speaks of a file or a feature, put it there, or the agent finds nothing and asks back
+instead of loading a skill. Run the second when you change what a skill tells the agent to do.
 It gives small tasks with hidden traps to an agent with the skills and to one without, and compares
 what `evals/grade.py` finds, the cost and the time. `--skills` takes folders, so you can compare
 your version with the one before. Never put a task's answer in a skill, not even as an example.

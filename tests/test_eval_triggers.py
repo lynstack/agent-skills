@@ -19,10 +19,11 @@ def tool_use(name, **arguments):
 
 
 class FirstSkillTest(unittest.TestCase):
-    def test_is_the_first_one_loaded_after_other_tools(self):
+    def test_is_the_first_of_ours_after_other_tools(self):
         events = [
             json.dumps({"type": "system"}),
             tool_use("Read", file_path="a"),
+            tool_use("Skill", skill="run"),
             tool_use("Skill", skill="find-cause"),
             tool_use("Skill", skill="prove-tests"),
         ]
