@@ -175,7 +175,7 @@ EDITS = {
         [f"{PLAN} holds what looks private: /Users/someone"],
     ),
     "a key in a reference": (
-        "skills/plan-change/references/cases.md", "## Games", "## Games " + "0a" * 16,
+        "skills/plan-change/references/cases.md", "# Cases by kind of software", "# Cases by kind of software " + "0a" * 16,
         [f"skills/plan-change/references/cases.md holds what looks private: {'0a' * 16}"],
     ),
     "an ad account": (
@@ -184,6 +184,19 @@ EDITS = {
     ),
     "the ad account that Google gives for tests": (
         PLAN, "# Planning a change", "# Planning ca-app-pub-3940256099942544/1712485313", [],
+    ),
+    "a home folder in the README": (
+        "README.md", "## Game design\n", "## Game design\n\n/Users/someone/shop\n",
+        ["README.md holds what looks private: /Users/someone"],
+    ),
+    "a token": (
+        PLAN, "# Planning a change", "# Planning ghp_" + "a1" * 18,
+        [f"{PLAN} holds what looks private: ghp_{'a1' * 18}"],
+    ),
+    "a link to a heading that isn't there": (
+        "skills/mobile-game-services/references/admob.md",
+        "#keep-a-package-out-of-a-platform", "#keep-it-out",
+        ["mobile-game-services: admob.md links to a missing heading: unity-builds.md#keep-it-out"],
     ),
     "a shared introduction edited in one game skill": (
         REVIEW, "The game's own documents win", "The game's documents win",
@@ -344,6 +357,16 @@ class CheckTest(unittest.TestCase):
     def test_nested_metadata(self):
         self.replace(PLAN, "license: MIT", 'license: MIT\nmetadata:\n  author: "someone"')
         self.assertEqual(check(self.root), [])
+
+    def test_a_binary_file(self):
+        (self.root / "skills/plan-change/picture.png").write_bytes(b"\x89PNG\xff\xfe")
+        self.assertEqual(check(self.root), ["plan-change: SKILL.md doesn't link to picture.png"])
+
+    def test_triggers_without_a_request_for_no_skill(self):
+        triggers = self.root / "evals/triggers.json"
+        cases = [case for case in json.loads(triggers.read_text()) if case["skill"]]
+        triggers.write_text(json.dumps(cases))
+        self.assertEqual(check(self.root), ["evals/triggers.json has no request that should load no skill"])
 
     def test_a_file_that_only_a_reference_links_to(self):
         (self.root / "skills/plan-change/references/deep.md").write_text("# Deep\n")

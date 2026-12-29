@@ -136,6 +136,10 @@
     "skill": "review-game"
   },
   {
+    "request": "here are the pick and win rates of our 40 cards after two weeks of beta, what do they tell us?",
+    "skill": "review-game"
+  },
+  {
     "request": "the game crashes when I pause during a boss fight",
     "skill": "find-cause"
   },

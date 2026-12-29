@@ -43,12 +43,21 @@ ENTRY_DEFINED = re.compile(r"^- \*\*([^*]+)\*\*:", re.M)
 BOLD = re.compile(r"\*\*([^*]+)\*\*")
 VERIFIED = re.compile(r"^\*\*Verified on:\*\* \S", re.M)
 # What must never be published: a home folder, a key, or an ad account other than Google's for tests.
-PRIVATE = re.compile(r"/(?:Users|home)/\w+|\b[0-9a-fA-F]{32,}\b|ca-app-pub-(?!3940256099942544)\d+")
+PRIVATE = re.compile(
+    r"/(?:Users|home)/\w+|\b[0-9a-fA-F]{32,}\b|\bAIza[\w-]{30,}|\bgh[opsu]_\w{30,}"
+    r"|ca-app-pub-(?!3940256099942544)\d+"
+)
 
 
 def names_in(pattern: re.Pattern, text: str) -> set[str]:
     """The names a pattern finds, each on one line however the text wraps."""
     return {" ".join(name.split()) for name in pattern.findall(text)}
+
+
+def anchors_in(text: str) -> set[str]:
+    """What a link can point to: each heading as GitHub writes it in an address."""
+    headings = re.findall(r"^#+ (.+)$", FENCE.sub("", text), re.M)
+    return {re.sub(r"[^\w\- ]", "", heading.lower()).strip().replace(" ", "-") for heading in headings}
 
 
 def read_frontmatter(text: str) -> tuple[dict[str, str], str] | None:
@@ -92,14 +101,17 @@ def check_files(skill: Path, body: str) -> list[str]:
     for document in sorted(skill.rglob("*.md")):
         text = body if document.name == "SKILL.md" else document.read_text()
         for target in LINK.findall(FENCE.sub("", text)):
-            if re.match(r"[a-z]+:|#", target):
+            if re.match(r"[a-z]+:", target):
                 continue
-            path = (document.parent / target.split("#")[0]).resolve()
+            address, _, anchor = target.partition("#")
+            path = (document.parent / address).resolve() if address else document.resolve()
             if not path.is_relative_to(skill.resolve()):
                 problems.append(f"{document.name} links outside the skill: {target}")
             elif not path.is_file():
                 problems.append(f"{document.name} links to a missing file: {target}")
-            elif document.name == "SKILL.md":
+            elif anchor and anchor not in anchors_in(path.read_text()):
+                problems.append(f"{document.name} links to a missing heading: {target}")
+            if document.name == "SKILL.md":
                 linked.add(path)
     for file in sorted(skill.rglob("*")):
         hidden = file.name.startswith(".")
@@ -117,6 +129,8 @@ def check_skill_names(root: Path, names: set[str]) -> list[str]:
         for name in sorted(set(HYPHENATED.findall(document.read_text())) - names)
     ]
     cases = json.loads((root / "evals" / "triggers.json").read_text())
+    if all(case["skill"] for case in cases):
+        problems.append("evals/triggers.json has no request that should load no skill")
     expected = {case["skill"] for case in cases} - {None}
     if expected != names:
         problems.append(f"evals/triggers.json expects {sorted(expected)}, not {sorted(names)}")
@@ -169,9 +183,9 @@ def check_private(root: Path) -> list[str]:
     """The skills are public. This finds the plain slips; names of projects need a reader."""
     return [
         f"{file.relative_to(root)} holds what looks private: {found[0]}"
-        for file in sorted((root / "skills").rglob("*"))
+        for file in sorted([*root.glob("*.md"), *(root / "skills").rglob("*")])
         if file.is_file() and not file.name.startswith(".")
-        for found in PRIVATE.finditer(file.read_text())
+        for found in PRIVATE.finditer(file.read_text(errors="ignore"))
     ]
 
 

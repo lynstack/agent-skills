@@ -1,6 +1,6 @@
 ---
 name: review-game
-description: Review a game that can already be played or seen, through the eyes of its players, and report ranked problems with evidence and a fix for each. Use this when asked to review, critique or playtest a game, its first minutes, screens, HUD, menus, controls, difficulty, pacing, rewards or accessibility; to say why players are confused, stuck, bored or leaving; to judge screenshots or a video of a game; and to plan a playtest or make sense of what testers said. It changes nothing in the game. Not for reviewing code or a diff, not for finding the cause of a bug, and not for designing something new.
+description: Review a game that can already be played or seen, through the eyes of its players, and report ranked problems with evidence and a fix for each. Use this when asked to review, critique or playtest a game, its first minutes, screens, HUD, menus, controls, difficulty, pacing, rewards or accessibility; to say why players are confused, stuck, bored or leaving; to judge screenshots or a video of a game; and to plan a playtest or make sense of what testers said or what play data shows, such as win rates. It changes nothing in the game. Not for reviewing code or a diff, not for finding the cause of a bug, and not for designing something new.
 license: MIT
 ---
 
@@ -38,7 +38,9 @@ length, difficulty, prices and rewards, start with the third:
 
 1. **Played**: a run or a recording, with its motion, order and timing.
 2. **Seen**: a picture at the size a player gets. It says nothing about feel, sound or time.
-3. **Measured**: by code or a bot: sizes, overlap, contrast, length, how often something succeeds.
+3. **Measured**: by code or a bot: sizes, overlap, contrast, length, how often something succeeds. For what
+   players were counted doing, such as win rates or who came back, read *Read the numbers* in
+   [references/playtest.md](references/playtest.md).
 4. **Read**: code or documents. They tell what is meant, not what arrives.
 
 **Evidence** names the commands. If you may not run them, use what lies there and say so. Mind these
