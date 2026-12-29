@@ -59,6 +59,15 @@ limits once, ask your agent:
 
 No eval measures these two yet.
 
+## Game development
+
+What engines, phones and stores really do, learned the slow way. Each page names the versions and devices
+it was seen on; on others, take it as a good first guess and measure.
+
+| Skill | Used when | What it makes the agent do |
+| ----- | --------- | -------------------------- |
+| [game-graphics-performance](skills/game-graphics-performance/SKILL.md) | a game is too slow on phones, or gets quality levels | measure on a weak phone, remove first what nobody sees, prove by pictures that the look stayed, choose the level by itself without flicker |
+
 ## Fit them to your project
 
 The workflow skills work as they are: they read your agent guide, CI config and scripts to learn how

@@ -10,6 +10,11 @@
       "title": "Game design",
       "description": "Design and review a game for the people who play it, in any genre and engine.",
       "skills": ["design-game", "review-game"]
+    },
+    {
+      "title": "Game development",
+      "description": "What engines, devices and stores really do, with the versions it was seen on.",
+      "skills": ["game-graphics-performance"]
     }
   ]
 }
