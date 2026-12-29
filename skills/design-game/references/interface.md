@@ -4,6 +4,7 @@
 practice, **I** an inference made here. Names point to [evidence.md](evidence.md).
 
 - [A screen or menu](#a-screen-or-menu)
+- [How a page is laid out](#how-a-page-is-laid-out)
 - [During play: the HUD](#during-play-the-hud)
 - [Signals and feedback](#signals-and-feedback)
 - [Hints and tutorials](#hints-and-tutorials)
@@ -27,6 +28,26 @@ practice, **I** an inference made here. Names point to [evidence.md](evidence.md
 - How does one get here, back, and to what it talks about? A locked thing says what opens it.
 - A press that spends, deletes or leaves is not where the thumb already is, and can be undone or is
   confirmed. Ignore presses for a moment when a page appears under a busy thumb (I).
+
+## How a page is laid out
+
+- **What the page is about gets the middle and the most room**: the hero, the map, the thing for sale. Choices
+  stand around it, each where it belongs. A press on a place shows what fits there, and one more press does it.
+- Buttons don't lie on what is worth looking at while another part of the screen is empty.
+- **Few means, used the same everywhere**: one bright color for the main action and nothing else, one form for
+  each kind of button, at most three sizes of text and three steps of contrast (T: NN/g). A new page takes
+  these from the ones there are.
+- Nearness and alignment say what belongs together (P: Apple); boxes and lines come last, as they add clutter.
+  What is compared stands in rows of one height, with its numbers below each other.
+- Say what is true now for this player, not all that could ever be. Few words, and more at a press.
+- Text that doesn't fit gets a second line or fewer words, not smaller letters.
+- What the game says (goal, hint) looks different from what a character says, or both are skipped.
+- Each page has one way back in one place, and every button can be reached with each input, also with a
+  controller alone.
+- **Then look at it**, as code can't tell that it is ugly. Blur the picture: what still stands out has to be what
+  matters most, in that order (T: NN/g). Name the three worst things, mend them, take the picture again. Do it
+  on the smallest and the widest screen and in the longest language. For a question of taste show the user two
+  pictures, not a description.
 
 ## During play: the HUD
 
@@ -54,6 +75,10 @@ practice, **I** an inference made here. Names point to [evidence.md](evidence.md
 - When much happens at once, rank by threat to this player, not by size: raise the sound of whoever aims
   at them and lower the rest (T: Overwatch). What can be dodged stands out, and what can't be
   doesn't look as if it could (T: Riot, clarity).
+- **Show the work in the world.** Would one understand it with the HUD off? People carry things over, a wall
+  grows stone by stone, a part is bolted on; a bar only says how long. The world answers each action with something to see
+  (T: Birdwell). A power that only changes a number is taken for broken: let something leave the hero at
+  the press, also with no enemy near (I).
 - One signal, one meaning, in the world, on the map, in menus and in sound.
 - Scale feedback to how well the action went. Praise for everything tells nothing (F: Kao 2024).
 - Look at each icon and pattern at its smallest size and turned round, with fresh eyes: what else

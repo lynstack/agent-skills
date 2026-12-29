@@ -136,6 +136,14 @@
     "skill": "review-game"
   },
   {
+    "request": "players say the missions feel repetitive after level 10, come up with more creative ones",
+    "skill": "design-game"
+  },
+  {
+    "request": "the upgrade page looks ugly and cluttered, lay it out better",
+    "skill": "design-game"
+  },
+  {
     "request": "here are the pick and win rates of our 40 cards after two weeks of beta, what do they tell us?",
     "skill": "review-game"
   },

@@ -78,6 +78,18 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
   <https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director>
 - **Johnson**. Practice *(text)*. Players look for the best result at the least risk, even where that
   spoils the game for them. <https://www.designer-notes.com/game-developer-column-17-water-finds-a-crack/>
+- **Birdwell**. Practice *(text)*. How Valve made Half-Life: rarely a wait for the next thing to happen, a
+  world that answers each action with something to see, failure that players blame on themselves. Birdwell 1999,
+  <https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i->
+- **Fares**. Practice *(text, interview before the release)*. The director of It Takes Two: story games become
+  repetitive when one mechanic is repeated, so each situation is played in its own way. He excepts games about
+  shooting and levelling up. 2021,
+  <https://gamingbolt.com/it-takes-two-interview-with-josef-fares-you-have-never-played-anything-like-it>
+- **Kaimann**. Finding *(abstract)*. 1,397 players of one shooter, 729,049 rounds: they preferred variety, for
+  some kinds only up to a point. It is about roles, weapons and vehicles in a round, not missions in a campaign. Kaimann,
+  Stroh-Maraun, Cox 2017, <https://doi.org/10.1002/mde.2909>
+- **Sio**. Finding *(report)*. A review of 43 studies of designers: seeing examples led to fewer kinds of
+  ideas, but to more novel ones. Sio, Kotovsky, Cagan 2015, <https://doi.org/10.1016/j.destud.2015.04.004>
 - **Rosewater 2014**. Practice *(text)*. Depth that beginners don't see, in simple cards.
   <https://magic.wizards.com/en/news/making-magic/lenticular-design-2014-03-31>
 - **Kasavin**. Practice *(text, interview)*. God Mode in Hades: 20 % less damage, 2 more after each death,
@@ -165,6 +177,11 @@ Flow says that challenge should match skill. As a law of enjoyment that is **con
   2015, <https://doi.org/10.1145/2793107.2793120>
 - **Liu**. Finding *(abstract)*. Hick's law doesn't support "fewer items are better" in interfaces;
   searching and understanding matter more. 2020, <https://doi.org/10.1145/3313831.3376878>
+- **NN/g**. Practice *(text)*. Order on a page comes from color, size and grouping: at most three sizes and three
+  steps of contrast, boxes sparingly, and a blurred picture to test it. Written for web pages.
+  <https://www.nngroup.com/articles/visual-hierarchy-ux-definition/>
+- **Apple, layout**. Guideline *(text)*. Order by importance, align, group what is related.
+  <https://developer.apple.com/design/human-interface-guidelines/layout>
 - **Nielsen**. Practice *(text)*. Ten heuristics, among them visible status and showing instead of
   remembering. <https://www.nngroup.com/articles/ten-usability-heuristics/>
 - **Netflix**. Rule for its subtitles *(text)*: at most 42 characters to a line, 2 lines, 20 characters

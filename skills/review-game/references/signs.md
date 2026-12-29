@@ -8,6 +8,7 @@ sign is a reason to look closer, not yet a finding. Names in brackets point to
 - [Crowded: too much at once](#crowded-too-much-at-once)
 - [Hidden: it happens, and nobody notices](#hidden-it-happens-and-nobody-notices)
 - [Unfair: that wasn't my fault](#unfair-that-wasnt-my-fault)
+- [Untidy: the page itself](#untidy-the-page-itself)
 - [Clumsy: the hands get in the way](#clumsy-the-hands-get-in-the-way)
 - [Slow or flat: pacing](#slow-or-flat-pacing)
 - [Empty: rewards and progression](#empty-rewards-and-progression)
@@ -47,6 +48,7 @@ sign is a reason to look closer, not yet a finding. Names in brackets point to
 - Status in a corner that matters in the middle; a change far from where the eyes are.
 - A rule felt but never shown: a wall that isn't drawn, a slowdown without a reason, a bonus nobody
   hears about. Players report these as bugs.
+- Work told by a bar, ring or number alone, with nothing happening in the world.
 - An upgrade: compare before and after. Would anyone feel the difference without the number?
 
 ## Unfair: that wasn't my fault
@@ -60,6 +62,16 @@ sign is a reason to look closer, not yet a finding. Names in brackets point to
 - One mistake that costs twice; progress lost through a crash, a call or a changed version.
 - In numbers: a careful and a careless player who win equally often, so warnings are for nothing; one
   level far harder than its neighbors; a level lost mostly to its dullest part.
+
+## Untidy: the page itself
+
+- Blur the picture. Does the main thing still stand out first, or a badge, a frame, a price?
+- What the page is about is small or at the edge, while lists and boxes have the room; buttons lie on the
+  picture, and another part is empty.
+- Many sizes, colors and frames for things of one kind; pages that look as if from different games.
+- Rows of different height whose numbers can't be compared; letters shrunk to fit.
+- Choosing, then a button far away, then a second question, for what could be one press.
+- A page that lists all that exists instead of what is true now; no way home from it.
 
 ## Clumsy: the hands get in the way
 
@@ -85,6 +97,8 @@ sign is a reason to look closer, not yet a finding. Names in brackets point to
 - Lines, animations and pages that can't be skipped the second time. The same text on two screens in
   a row.
 - Levels told apart only by a number; the same landmark, opening or ending again.
+- Write the job of each level as a verb. Look for neighbors with one job, for names that hide the same job, and
+  for a row where nearly all that is new comes early.
 
 ## Empty: rewards and progression
 

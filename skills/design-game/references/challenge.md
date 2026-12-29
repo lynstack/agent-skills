@@ -7,6 +7,8 @@ findings. Names point to [evidence.md](evidence.md). Every number is a place to 
 - [How an action feels](#how-an-action-feels)
 - [An enemy, a boss, a threat](#an-enemy-a-boss-a-threat)
 - [A level or stage](#a-level-or-stage)
+- [Many levels in a row](#many-levels-in-a-row)
+- [Ideas beyond the first ones](#ideas-beyond-the-first-ones)
 - [Difficulty](#difficulty)
 - [Failure](#failure)
 - [Chance](#chance)
@@ -77,6 +79,46 @@ Get control right with all effects off, then add effects (T: Swink).
   by taking parts out or making two of it, not by faster enemies.
 - Is a side path worth its time? Say what it gives and to whom.
 - What would make a player remember this one? If it is told apart only by its number, merge it.
+
+## Many levels in a row
+
+Each level can be good and the row still dull. Players tire of what they *do*: the same job in a new place is
+the same level again (I).
+
+- **Make a table** of all levels: the job as a verb (wait in a circle, chase, guard something slow), what the
+  hands do, what the enemies ask, what is new. Two missions with different names and one verb count as one.
+- Mark neighbors with the same job, a job that fills a chapter, and stretches without anything new to do. Look
+  at where new things are *spent*: when nearly all come in the first quarter, more of them there won't help.
+- Turn it into rules that code can check, such as: neighbors share no job, none comes more than three times in
+  a chapter, each chapter brings one the player hasn't met. The numbers are yours to choose.
+- What comes back, comes back with a twist: the same goal, played in another way. More enemies or less time
+  is not a twist. Practice needs repeats, so repeat on purpose.
+- Mend in this order, the cheapest first: change the order, bring late things forward, twist, then invent.
+- One short scene with a control of its own, met once, is remembered longer than a tenth fight (I). Show the
+  gesture, let it be skipped, and try it roughly on the device before you build it well.
+- There can be too much: in 729,049 rounds of a shooter people liked variety, for some kinds only up to a point
+  (F: Kaimann). A story game may change its play with every scene, others live from mastering one thing
+  (T: Fares).
+- **"It repeats itself"** from a tester: ask at which level and what they were doing. Count the table up to
+  there, and mend that part, not what comes after it.
+
+## Ideas beyond the first ones
+
+The first ideas are those that every game of the kind has, and a model asked for ideas gives just these. (I)
+
+- Write twenty before you judge one, and before you look at examples: seeing them first gives fewer kinds of
+  ideas, though newer ones (F: Sio). Then do look, at real sources and far away: a trade, a children's game, an
+  animal, a machine, another genre.
+- Turn what is there round: the hunter is hunted, the tool is missing, the ground moves, the helper errs, the
+  thing to protect doesn't want help.
+- Start from the story: what goes on between the characters here, and how would one *play* that instead of
+  reading it? (T: Fares)
+- Throw what you have into one place and see what meets. Valve often dropped the idea a session began with, as
+  what had grown around it was better (T: Birdwell).
+- **The test**: say in a verb what the hands or the head do that they don't do yet. If you can't, it is an old
+  mission in a costume.
+- Take a principle from another game, never its names, looks or scenes.
+- Show the user a table: the idea in a line, what is new to do, where it goes, what it costs, your choice.
 
 ## Difficulty
 

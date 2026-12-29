@@ -1,6 +1,6 @@
 ---
 name: design-game
-description: Design what players will see, do and feel before it is built, in any genre and engine. Use this when adding or changing a mechanic, level, enemy, boss, weapon, control, HUD, menu, tutorial, difficulty, reward, progression, economy or session length in a game, when planning a new game, and when asked how to make a game clearer, fairer or easier to start. It also writes a game's design profile, which fixes its audience, session, pillars and limits. Not for judging what is already built, not for a game's code structure, saves or performance, and not for a bug.
+description: Design what players will see, do and feel before it is built, in any genre and engine. Use this when adding or changing a mechanic, level, mission, enemy, boss, weapon, control, HUD, menu, page layout, tutorial, difficulty, reward, progression, economy or session length in a game, when planning a new game, and when asked for fresh ideas, or how to make a game less repetitive, clearer, fairer, better looking on its screens or easier to start. It also writes a game's design profile, which fixes its audience, session, pillars and limits. Not for judging what is already built, not for a game's code structure, saves or performance, and not for a bug.
 license: MIT
 ---
 
@@ -64,6 +64,7 @@ those are.
 | You design | Read |
 | --- | --- |
 | a mechanic, level, enemy, boss, difficulty, chance, or how an action feels | [references/challenge.md](references/challenge.md) |
+| a row of levels or missions, or ideas for new ones | *Many levels in a row* and *Ideas beyond the first ones* there |
 | a screen, HUD, control, camera, text or signal | [references/interface.md](references/interface.md) |
 | the first minutes, goals, rewards, progression, an economy, reasons to return | [references/motivation.md](references/motivation.md) |
 | what follows a win or a loss | *Failure* in the first, *A screen or menu* in the second, *Rewards* in the third |
