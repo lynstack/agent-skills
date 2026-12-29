@@ -2,16 +2,30 @@
 
 [![skills.sh](https://skills.sh/b/lynstack/agent-skills)](https://skills.sh/lynstack/agent-skills)
 
-Workflow skills for coding agents: plan a change, prove its tests, find the cause of a bug, and
-finish the work properly. They hold a method, not a stack, so they work for any language and any
-kind of software, with any agent that reads [Agent Skills](https://agentskills.io). Two more are
-[for games](#for-games): design and review them for the people who play.
+The skills we share at Lynstack, for any coding agent that reads
+[Agent Skills](https://agentskills.io). There are two kinds:
+
+- **Method**: a way of working that holds for every language and engine.
+- **Knowledge**: what a technology really does, found while building with it or read in what its makers
+  publish. Each page says which versions and devices it was seen on, and what was never tried.
 
 ```bash
 npx skills add lynstack/agent-skills
 ```
 
-## Skills
+Each skill works alone, so install only what your project uses: every description costs a few tokens
+in every session.
+
+```bash
+npx skills add lynstack/agent-skills --skill find-cause
+```
+
+Your agent picks a skill up by itself when the work calls for it. You can also name it: "use
+plan-change for this".
+
+## Workflow
+
+Plan a change, prove its tests, find the cause of a bug, and finish the work properly.
 
 | Skill                                                            | Used when                              | What it makes the agent do                                                                                              |
 | ---------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -21,18 +35,11 @@ npx skills add lynstack/agent-skills
 | [finish-change](skills/finish-change/SKILL.md)                   | before a commit, or before "it's done" | run the checks, look at the result, review the whole diff and what it made untrue, report honestly                      |
 | [setup-workflow-profile](skills/setup-workflow-profile/SKILL.md) | once per project, optional             | write the project's own facts down where the other four look for them                                                   |
 
-The workflow skills are short (about 700 to 850 words each, loaded only when used) and scale to the
+The first four are short (about 730 to 900 words each, loaded only when used) and scale to the
 change: a typo gets a look at the diff, and a second agent reviews only what could leak data, lose it
-or be hard to undo. Each also works alone, so install only the ones you want:
+or be hard to undo.
 
-```bash
-npx skills add lynstack/agent-skills --skill find-cause
-```
-
-Your agent picks a skill up by itself when the work calls for it. You can also name it: "use
-plan-change for this".
-
-## For games
+## Game design
 
 An agent builds a mechanic or a screen that works, and still nobody knows what to do, the reward leads
 nowhere or two messages fight for one glance. These two hold a standard for that, for any genre and

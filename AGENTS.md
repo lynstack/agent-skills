@@ -1,14 +1,18 @@
 # Lynstack agent skills — agent instructions
 
-Public skills in the Agent Skills format: language-neutral workflow skills, and a group for games.
-[README.md](README.md) says what each is for; [CONTRIBUTING.md](CONTRIBUTING.md) what belongs in a
-skill, how to check a change and how to commit. Read both first.
+All skills that Lynstack shares, public, in the Agent Skills format: method skills for any project, and
+knowledge skills about a technology. [README.md](README.md) says what each is for;
+[CONTRIBUTING.md](CONTRIBUTING.md) what belongs in each kind, where a lesson goes, how to check a
+change and how to commit. Read both first.
 
-- The readers are agents in projects you know nothing about. Before you add a rule, test it against a
-  web service, a library and a game: if it fails one, it belongs in a reference file or a project's
-  profile. The game skills (`design-game`, `review-game`) are the one group for a kind of software:
-  test their rules against an action game, a puzzle and a story or management game instead.
-- Nothing private: no internal project, customer, path or incident, in the files or the commits.
+- The readers are agents in projects you know nothing about. Before you add a rule to a workflow
+  skill, test it against a web service, a library and a game; to a game design skill (`design-game`,
+  `review-game`), against an action game, a puzzle and a story or management game. If it fails one, it
+  belongs in a reference file or a project's profile. In a knowledge skill, ask whether it holds for
+  a project with other content on the same technology.
+- Nothing private: no internal project, customer, path or incident, in the files or the commits. When
+  a lesson comes from a project, carry over the version, the device and the kind of scene, not the
+  name or the content. Search your diff for the project's name and its own words before you commit.
 - An installed skill has only its own folder. Nothing in `skills/<name>/` may rely on another file of
   this repository.
 

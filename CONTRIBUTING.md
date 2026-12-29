@@ -5,15 +5,18 @@ request, what the skill made it do, and what it should have done.
 
 ## What belongs here
 
-- **Method, not stack.** A skill must make sense for a web service in Go, a game in Godot and a
-  script in Bash. What is true of one language or one kind of software goes in a reference file that
-  the agent reads only when it applies. What is true of one project belongs in that project's
-  workflow profile.
-- **Games are the one exception**: `design-game` and `review-game` serve one kind of software, whose
-  users an agent understands least. They hold for any genre, engine and platform; what is true of one
-  game belongs in that game's design profile. Another such group needs its own discussion first.
-- **Say how sure a claim is.** Research, a platform's rule and a rule of thumb are told apart, with
-  the source in `references/evidence.md`. Open the source before you add or change a number.
+This repository holds all skills that Lynstack shares, of two kinds:
+
+| | Method | Knowledge |
+| --- | --- | --- |
+| Holds | a way of working | what a technology does, and what to do about it |
+| True for | every language, or every game | the versions and devices it names |
+| Goes out of date | hardly | with each release |
+| Example | `find-cause`, `design-game` | an engine, an SDK, a store |
+| Must have | the introduction and profile of its family | a line `**Verified on:**` in every document |
+
+**Every skill:**
+
 - **Only what an agent wouldn't do anyway.** A description costs tokens in every session, a body
   each time it loads, and a step costs far more than its words, as the agent carries it out. A rule
   earns its place by a mistake it prevents. Current models get small tasks right without any skill,
@@ -22,6 +25,40 @@ request, what the skill made it do, and what it should have done.
 - **Each skill works alone.** People install one at a time, so a skill names another only as "if
   installed", and never links to its files.
 - **No dependence on one agent.** Name a capability ("a subagent or a new session"), not a tool.
+- **Public.** The reader knows nothing of the project a lesson came from, and must not learn of it:
+  no name of a project, product, person or customer, no path, key, account or id, in the files, the
+  examples or the commits. Give what the lesson depends on instead: the engine, the version, the
+  device, the kind of scene. `check.py` finds only the plain slips.
+
+**A method skill** must make sense for a web service in Go, a game in Godot and a script in Bash.
+What is true of one kind of software goes in a reference file that the agent reads only when it
+applies; what is true of one project, in that project's profile. The game design skills are the one
+family for a kind of software: they hold for any genre, engine and platform. Another family needs its
+own discussion first. Research, a platform's rule and a rule of thumb are told apart, with the source
+in `references/evidence.md`: open the source before you add or change a number.
+
+**A knowledge skill** is a record of what was seen:
+
+- **For each lesson**: what you see, why it happens, what to do, how to check that it worked. Leave
+  out what the vendor's own guide says plainly, and link to that.
+- **How sure**: *documented* with a link, *measured* or *seen* with the version and device, or
+  *likely* for an explanation that nobody proved. Say what was never tried, most of all a real
+  device, a release build and the store.
+- **A number is an example**, from one device and one scene. Say so, and say how to measure it again.
+- **When something changed**: test the lesson again, then correct it and its `**Verified on:**`. Remove
+  a workaround that a release made needless. Never raise a version you didn't test.
+
+## Where a lesson goes
+
+1. **Only true in one project** (its events, its prices, where it asks for consent): that project's own
+   docs.
+2. **A skill covers the job already**: there. A second vendor for the same job is a new file in
+   `references/`, not a new skill, as people ask for a job ("add ads"), not for a vendor, and only the
+   file that applies is read.
+3. **No skill covers the job**: a new skill, named after the job. It needs a row in the README under its
+   group, its name in that group in `skills.sh.json`, and requests in `evals/triggers.json`: some that
+   should load it, and one nearby that shouldn't. A new group is a new title in `skills.sh.json` and
+   the same heading in the README. `check.py` names whatever is missing.
 
 Skills follow the [specification](https://agentskills.io/specification): `SKILL.md` under 500 lines,
 details in `references/`, templates in `assets/`, all linked from `SKILL.md`.
@@ -37,7 +74,8 @@ uvx --from skills-ref agentskills validate skills/<name>
 `check.py` needs Python 3.9 or later and nothing else. Beyond the specification, it keeps the parts
 that depend on each other in step: the introductions the skills share, the profile entries they read,
 the references they hold copies of, the names they call each other by, the line that tells an agent
-to load them, and the lists in `README.md`, `skills.sh.json` and `evals/`.
+to load them, and the lists in `README.md`, `skills.sh.json` and `evals/`. The families of method
+skills are listed in `FAMILIES` there; any other skill counts as knowledge.
 
 To try the skills in a project, install them from your copy: `npx skills add ../agent-skills`.
 

@@ -1,5 +1,6 @@
 """Each case breaks one thing in a copy of this repository's skills and expects that one problem."""
 
+import json
 import shutil
 import subprocess
 import sys
@@ -12,18 +13,22 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check import check, check_frontmatter  # noqa: E402
 
-SKILLS = [
-    "design-game", "find-cause", "finish-change", "plan-change", "prove-tests", "review-game",
-    "setup-workflow-profile",
-]
+SKILLS = sorted(folder.name for folder in (ROOT / "skills").iterdir() if folder.is_dir())
 PLAN = "skills/plan-change/SKILL.md"
 REVIEW = "skills/review-game/SKILL.md"
 GAME_TEMPLATE = "skills/design-game/assets/design-profile.md"
 TEMPLATE = "skills/setup-workflow-profile/assets/workflow-profile.md"
 
 
+WORKFLOW = ["plan-change", "prove-tests", "find-cause", "finish-change", "setup-workflow-profile"]
+
+
 def without(name):
     return [skill for skill in SKILLS if skill != name]
+
+
+def workflow_without(name):
+    return [skill for skill in WORKFLOW if skill != name]
 
 
 # what breaks: (file, text replaced, replacement, the problems expected)
@@ -134,19 +139,51 @@ EDITS = {
     ),
     "a skill left out of skills.sh.json": (
         "skills.sh.json", '"find-cause", ', "",
-        [f"skills.sh.json groups {without('find-cause')}, not {SKILLS}"],
+        [
+            f"skills.sh.json groups {without('find-cause')}, not {SKILLS}",
+            f"README.md lists {WORKFLOW} under 'Workflow', not {workflow_without('find-cause')}",
+        ],
     ),
     "a skill grouped twice": (
-        "skills.sh.json", '"find-cause", ', '"find-cause", "find-cause", ',
-        [f"skills.sh.json groups {sorted([*SKILLS, 'find-cause'])}, not {SKILLS}"],
+        "skills.sh.json", '["design-game", ', '["find-cause", "design-game", ',
+        [
+            f"skills.sh.json groups {sorted([*SKILLS, 'find-cause'])}, not {SKILLS}",
+            "README.md lists ['design-game', 'review-game'] under 'Game design', "
+            "not ['find-cause', 'design-game', 'review-game']",
+        ],
     ),
     "an old name on a README link": (
         "README.md", "[find-cause](", "[debugging](",
-        [f"README.md lists {['debugging -> find-cause', *without('find-cause')]}, not {SKILLS}"],
+        [
+            "README.md lists ['plan-change', 'prove-tests', 'debugging -> find-cause', "
+            f"'finish-change', 'setup-workflow-profile'] under 'Workflow', not {WORKFLOW}"
+        ],
     ),
     "a skill left out of the README": (
         "README.md", "](skills/find-cause/SKILL.md)", "](skills)",
-        [f"README.md lists {without('find-cause')}, not {SKILLS}"],
+        [f"README.md lists {workflow_without('find-cause')} under 'Workflow', not {WORKFLOW}"],
+    ),
+    "a group under another heading in the README": (
+        "README.md", "## Game design\n", "## For games\n",
+        [
+            "README.md lists [] under 'Game design', not ['design-game', 'review-game']",
+            "README.md lists ['design-game', 'review-game'] under 'For games', not []",
+        ],
+    ),
+    "a home folder": (
+        PLAN, "# Planning a change", "# Planning a change in /Users/someone/shop",
+        [f"{PLAN} holds what looks private: /Users/someone"],
+    ),
+    "a key in a reference": (
+        "skills/plan-change/references/cases.md", "## Games", "## Games " + "0a" * 16,
+        [f"skills/plan-change/references/cases.md holds what looks private: {'0a' * 16}"],
+    ),
+    "an ad account": (
+        PLAN, "# Planning a change", "# Planning ca-app-pub-1234567890123456/1",
+        [f"{PLAN} holds what looks private: ca-app-pub-1234567890123456"],
+    ),
+    "the ad account that Google gives for tests": (
+        PLAN, "# Planning a change", "# Planning ca-app-pub-3940256099942544/1712485313", [],
     ),
     "a shared introduction edited in one game skill": (
         REVIEW, "The game's own documents win", "The game's documents win",
@@ -200,6 +237,33 @@ class CheckTest(unittest.TestCase):
                 found = check(self.root)
                 (self.root / file).write_text(original)
                 self.assertEqual(found, problems)
+
+    def add_skill(self, name, body):
+        """A skill outside the families of method skills, in every list that has to name it."""
+        folder = self.root / "skills" / name
+        folder.mkdir()
+        frontmatter = f"---\nname: {name}\ndescription: Facts.\nlicense: MIT\n---\n"
+        (folder / "SKILL.md").write_text(frontmatter + body)
+        self.replace("skills.sh.json", '"review-game"]', f'"review-game", "{name}"]')
+        triggers = self.root / "evals/triggers.json"
+        cases = [*json.loads(triggers.read_text()), {"request": "facts?", "skill": name}]
+        triggers.write_text(json.dumps(cases))
+        readme = self.root / "README.md"
+        text = readme.read_text()
+        end = text.index("\n", text.index("(skills/review-game/SKILL.md)"))
+        row = f"\n| [{name}](skills/{name}/SKILL.md) | | |"
+        readme.write_text(text[:end] + row + text[end:])
+
+    def test_a_knowledge_skill_says_what_it_was_verified_on(self):
+        self.add_skill("some-engine", "# Some engine\n\n**Verified on:** version 4\n[More](more.md)\n")
+        more = self.root / "skills/some-engine/more.md"
+        more.write_text("# More\n\n**Verified on:** version 4, a phone\n")
+        self.assertEqual(check(self.root), [])
+        more.write_text("# More\n\nIt was **Verified on:** version 4.\n")
+        self.assertEqual(
+            check(self.root),
+            ["some-engine: more.md has no line that starts with '**Verified on:**'"],
+        )
 
     def test_description_length(self):
         path = self.root / PLAN
@@ -257,7 +321,7 @@ class CheckTest(unittest.TestCase):
             "[assets/design-profile.md](assets/design-profile.md)",
             "the template",
         )
-        self.assertEqual(check(self.root), [f"{GAME_TEMPLATE} is missing"])
+        self.assertEqual(check(self.root), ["design-game: assets/design-profile.md is missing"])
 
     def test_the_command_fails_only_on_a_problem(self):
         command = [sys.executable, ROOT / "scripts" / "check.py", self.root]

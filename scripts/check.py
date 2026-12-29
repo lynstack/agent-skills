@@ -19,12 +19,17 @@ MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_LINES = 500
 
-# The skill that writes the workflow profile, which the other workflow skills read.
+# Method skills come in families: each shares an introduction and reads a profile that one of them, the
+# writer, holds as a template. Every other skill holds knowledge of a technology (check_knowledge), so
+# a new one of those needs no change here.
 SETUP = "setup-workflow-profile"
-TEMPLATE = "assets/workflow-profile.md"
-# The game skills share another introduction and read another profile.
-GAME_SKILLS = ("design-game", "review-game")
-GAME_TEMPLATE = "design-game/assets/design-profile.md"
+FAMILIES = {
+    SETUP: (
+        "assets/workflow-profile.md",
+        {SETUP, "plan-change", "prove-tests", "find-cause", "finish-change"},
+    ),
+    "design-game": ("assets/design-profile.md", {"design-game", "review-game"}),
+}
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
@@ -36,6 +41,9 @@ REMINDER_FILES = ("README.md", f"skills/{SETUP}/SKILL.md", "scripts/eval_tasks.p
 ENTRY_MENTIONED = re.compile(r"profile's\s+\*\*([^*]+)\*\*")
 ENTRY_DEFINED = re.compile(r"^- \*\*([^*]+)\*\*:", re.M)
 BOLD = re.compile(r"\*\*([^*]+)\*\*")
+VERIFIED = re.compile(r"^\*\*Verified on:\*\* \S", re.M)
+# What must never be published: a home folder, a key, or an ad account other than Google's for tests.
+PRIVATE = re.compile(r"/(?:Users|home)/\w+|\b[0-9a-fA-F]{32,}\b|ca-app-pub-(?!3940256099942544)\d+")
 
 
 def names_in(pattern: re.Pattern, text: str) -> set[str]:
@@ -148,6 +156,25 @@ def check_profile(bodies: dict[str, str], template: str, writer: str) -> list[st
     return problems
 
 
+def check_knowledge(skill: Path) -> list[str]:
+    """What a technology does changes with its version, so each document says what it was seen on."""
+    return [
+        f"{document.relative_to(skill)} has no line that starts with '**Verified on:**'"
+        for document in sorted(skill.rglob("*.md"))
+        if not VERIFIED.search(document.read_text())
+    ]
+
+
+def check_private(root: Path) -> list[str]:
+    """The skills are public. This finds the plain slips; names of projects need a reader."""
+    return [
+        f"{file.relative_to(root)} holds what looks private: {found[0]}"
+        for file in sorted((root / "skills").rglob("*"))
+        if file.is_file() and not file.name.startswith(".")
+        for found in PRIVATE.finditer(file.read_text())
+    ]
+
+
 def check_copies(root: Path) -> list[str]:
     """A reference that several skills hold, as each is installed alone, is the same in all of them."""
     first: dict[str, Path] = {}
@@ -161,16 +188,25 @@ def check_copies(root: Path) -> list[str]:
 
 
 def check_lists(root: Path, names: set[str]) -> list[str]:
-    """The README and skills.sh.json list exactly the skills there are, each once."""
+    """skills.sh.json groups each skill once, and the README lists each group under its own heading."""
     problems = []
     config = json.loads((root / "skills.sh.json").read_text())
+    groups = {group["title"]: group["skills"] for group in config["groupings"]}
     grouped = [name for group in config["groupings"] for name in group["skills"]]
     if sorted(grouped) != sorted(names):
         problems.append(f"skills.sh.json groups {sorted(grouped)}, not {sorted(names)}")
-    rows = re.findall(r"\[([^\]]+)\]\(skills/([^/)]+)/SKILL\.md\)", (root / "README.md").read_text())
-    if sorted(rows) != sorted((name, name) for name in names):
-        listed = [text if text == target else f"{text} -> {target}" for text, target in rows]
-        problems.append(f"README.md lists {sorted(listed)}, not {sorted(names)}")
+    listed = {}
+    for section in re.split(r"^## ", (root / "README.md").read_text(), flags=re.M):
+        rows = re.findall(r"\[([^\]]+)\]\(skills/([^/)]+)/SKILL\.md\)", section)
+        if rows:
+            listed[section.splitlines()[0]] = [
+                text if text == target else f"{text} -> {target}" for text, target in rows
+            ]
+    for title in [*groups, *(listed.keys() - groups.keys())]:
+        if listed.get(title, []) != groups.get(title, []):
+            problems.append(
+                f"README.md lists {listed.get(title, [])} under {title!r}, not {groups.get(title, [])}"
+            )
     return problems
 
 
@@ -206,18 +242,17 @@ def check(root: Path) -> list[str]:
             found.append(f"SKILL.md has {lines} lines, not under {MAX_LINES}")
         found += check_files(folder, bodies[folder.name])
         problems += [f"{folder.name}: {problem}" for problem in found]
-    template = root / "skills" / SETUP / TEMPLATE
-    workflow = {name: body for name, body in bodies.items() if name not in GAME_SKILLS}
-    if template.is_file():
-        problems += check_profile(workflow, template.read_text(), SETUP)
-    else:
-        problems.append(f"{SETUP}: {TEMPLATE} is missing")
-    game = {name: body for name, body in bodies.items() if name in GAME_SKILLS}
-    game_template = root / "skills" / GAME_TEMPLATE
-    if game_template.is_file():
-        problems += check_profile(game, game_template.read_text(), GAME_SKILLS[0])
-    else:
-        problems.append(f"skills/{GAME_TEMPLATE} is missing")
+    for writer, (template, members) in FAMILIES.items():
+        family = {name: body for name, body in bodies.items() if name in members}
+        file = root / "skills" / writer / template
+        if file.is_file():
+            problems += check_profile(family, file.read_text(), writer)
+        else:
+            problems.append(f"{writer}: {template} is missing")
+    methods = set().union(*(members for _, members in FAMILIES.values()))
+    for name in sorted(bodies.keys() - methods):
+        problems += [f"{name}: {found}" for found in check_knowledge(root / "skills" / name)]
+    problems += check_private(root)
     problems += check_copies(root) + check_skill_names(root, names) + check_lists(root, names)
     return problems + check_reminder(root)
 
