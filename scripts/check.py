@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import textwrap
 from pathlib import Path
 
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -41,6 +42,11 @@ REMINDER_FILES = ("README.md", f"skills/{SETUP}/SKILL.md", "scripts/eval_tasks.p
 ENTRY_MENTIONED = re.compile(r"profile's\s+\*\*([^*]+)\*\*")
 ENTRY_DEFINED = re.compile(r"^- \*\*([^*]+)\*\*:", re.M)
 BOLD = re.compile(r"\*\*([^*]+)\*\*")
+# a line in samples/ that stands for the code of a page in one language, and the languages that need one
+SAMPLES_OF = re.compile(r"^//@ (\S+) (\w+)\n", re.M)
+COMPILED = ("csharp", "hlsl", "objc", "java")
+# how SKILL.md of a knowledge skill tells an agent what to do when its versions are newer
+MOVES = "**Versions move.** "
 VERIFIED = re.compile(r"^\*\*Verified on:\*\* \S", re.M)
 # What must never be published: a home folder, a key, or an ad account other than Google's for tests.
 PRIVATE = re.compile(
@@ -171,8 +177,10 @@ def check_profile(bodies: dict[str, str], template: str, writer: str) -> list[st
 
 
 def check_knowledge(skill: Path) -> list[str]:
-    """What a technology does changes with its version, so each document says what it was seen on."""
-    return [
+    """What a technology does changes with its version, so each document says what it was seen on, and the
+    skill what to do when the project is ahead of it."""
+    behind = [] if MOVES in (skill / "SKILL.md").read_text() else [f"SKILL.md has no paragraph that starts with '{MOVES.strip()}'"]
+    return behind + [
         f"{document.relative_to(skill)} has no line that starts with '**Verified on:**'"
         for document in sorted(skill.rglob("*.md"))
         if not VERIFIED.search(document.read_text())
@@ -238,6 +246,35 @@ def check_reminder(root: Path) -> list[str]:
     return []
 
 
+def samples(page: Path, language: str) -> list[str]:
+    """The blocks of code in that language on a page, without the indent of a list."""
+    blocks = re.findall(rf"^ *```{language}\n(.*?)^ *```", page.read_text(), re.M | re.S)
+    return [textwrap.dedent(block) for block in blocks]
+
+
+def sample_files(root: Path) -> list[Path]:
+    """The files of samples/, without what a run of check_samples.py made."""
+    folder = root / "samples"
+    files = [file for file in folder.rglob("*") if file.is_file() and file.name != ".DS_Store"]
+    return [file for file in files if file.relative_to(folder).parts[0] != "build"]
+
+
+def check_samples(root: Path) -> list[str]:
+    """Each page with code to compile is asked for by a file that check_samples.py compiles."""
+    wanted = set()
+    for file in sample_files(root):
+        wanted |= set(SAMPLES_OF.findall(file.read_text())) if file.suffix != ".md" else set()
+    there = {
+        (page.relative_to(root / "skills").as_posix(), language)
+        for page in (root / "skills").rglob("*.md")
+        for language in COMPILED
+        if samples(page, language)
+    }
+    return [f"no file in samples/ checks the {language} of {page}" for page, language in sorted(there - wanted)] + [
+        f"samples/ asks for {language} of {page}, which has none" for page, language in sorted(wanted - there)
+    ]
+
+
 def check(root: Path) -> list[str]:
     folders = sorted(path for path in (root / "skills").iterdir() if path.is_dir())
     names = {folder.name for folder in folders}
@@ -268,7 +305,7 @@ def check(root: Path) -> list[str]:
         problems += [f"{name}: {found}" for found in check_knowledge(root / "skills" / name)]
     problems += check_private(root)
     problems += check_copies(root) + check_skill_names(root, names) + check_lists(root, names)
-    return problems + check_reminder(root)
+    return problems + check_samples(root) + check_reminder(root)
 
 
 if __name__ == "__main__":

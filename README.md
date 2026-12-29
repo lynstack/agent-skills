@@ -61,8 +61,10 @@ No eval measures these two yet.
 
 ## Game development
 
-What engines, phones and stores really do, learned the slow way. Each page names the versions and devices
-it was seen on; on others, take it as a good first guess and measure.
+What engines, phones and stores really do. Each page names the versions and devices it was seen on; on
+others, take it as a good first guess and measure. The samples in C#, Objective-C and shader code are
+compiled as they stand there, with deprecated calls as errors, and what needs no device or server is also
+run ([samples](samples/README.md)).
 
 | Skill                                                                  | Used when                                                       | What it makes the agent do                                                                                                                                       |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -108,6 +110,9 @@ Measured in December 2026 with Claude Code on five small tasks with hidden traps
 - **Sonnet 5.5 and Opus 5.5 already got these small tasks right.** Don't add the line for them: they
   load a skill when a task calls for one. What the skills add there is your project's own facts and
   the same way of working each time, which these tasks don't measure.
+- **Fewer old ways are copied, when the skill is named.** In a sixth task the code next door uses a deprecated
+  call. With plan-change named in the request, Haiku 5.5 and Sonnet 5.5, eight runs each, never copied it; before
+  the skill had a rule on it, they did in 4 of the 16. A task this small rarely loads the skill by itself.
 - Other models and agents can use the skills too, but weren't measured.
 
 No task measures find-cause or setup-workflow-profile yet. These are few runs of small tasks: read

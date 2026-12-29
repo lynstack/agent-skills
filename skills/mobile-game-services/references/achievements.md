@@ -21,6 +21,9 @@ player's id when the state changes.
   `showsCompletionBanner` on. Load the known ones first and send only what is new. *(Likely:
   Apple's [page](https://developer.apple.com/documentation/gamekit/rewarding-players-with-achievements) says nothing on
   repeats, and it wasn't seen on a device.)*
+- **Opening its page**: `GKAccessPoint.shared`, with one of its `trigger…` calls. `GKGameCenterViewController`, which most
+  examples still show, is deprecated since iOS 26
+  ([documented](https://developer.apple.com/documentation/gamekit/gkgamecenterviewcontroller)).
 - An id that App Store Connect doesn't know is refused, with a line in the log and no other harm.
 - The build needs GameKit and the entitlement for Game Center. In Unity, add both in a step after the build.
 

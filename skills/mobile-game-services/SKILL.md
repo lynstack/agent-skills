@@ -10,6 +10,11 @@ license: MIT
 2026. Most was tried in the iOS simulator and on one Android phone, and not yet through a release in a
 store: each file says what nobody has tried.
 
+**Versions move.** If the project has a newer version of something than the page names, read the changelog in
+between before you use what the page says. What is deprecated by then, or has a named successor, is out: use the
+successor, if the oldest version the project supports has it, and tell the user that the page is behind. In a project
+with an older version, check first that what the page names exists there.
+
 An SDK is a program of somebody else's inside the game. It starts by itself, changes the build, calls home
 and waits for things that exist only after a release. Most trouble comes from what it does unasked, so look at
 that first.

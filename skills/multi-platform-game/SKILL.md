@@ -10,6 +10,11 @@ license: MIT
 in December 2026. Real devices were few: one iPhone, one budget Android phone, one Mac, one Joy-Con. The other
 gamepads were tried by the words with which each system announces them, and with virtual ones.
 
+**Versions move.** If the project has a newer version of something than the page names, read the changelog in
+between before you use what the page says. What is deprecated by then, or has a named successor, is out: use the
+successor, if the oldest version the project supports has it, and tell the user that the page is behind. In a project
+with an older version, check first that what the page names exists there.
+
 What goes wrong on the second platform was mostly decided on the first: a check for the platform in fifty places,
 a page that only a finger can use, a size in pixels. So settle these before the second one is added.
 

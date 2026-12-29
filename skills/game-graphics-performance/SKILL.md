@@ -13,6 +13,11 @@ Mali and PowerVR were not measured: what the makers of chips say is in
 [references/chips.md](references/chips.md). Every time in milliseconds here is an example from the budget
 phone, unless it says otherwise: what is worth trying first, not what you will get.
 
+**Versions move.** If the project has a newer version of something than the page names, read the changelog in
+between before you use what the page says. What is deprecated by then, or has a named successor, is out: use the
+successor, if the oldest version the project supports has it, and tell the user that the page is behind. In a project
+with an older version, check first that what the page names exists there.
+
 Most of a slow frame is usually work that nobody sees. Find that and remove it, and the picture stays as
 it was. Lower what is seen only after that, and in the order in which players notice it least.
 

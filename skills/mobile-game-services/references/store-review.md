@@ -13,6 +13,12 @@ Google Play.
   result or an ad, never after a loss, and a second after the page has come to rest.
 - **Google can take seconds to answer.** By then the player may be in the next level. Keep a flag that is taken back
   when play begins, and look at it before you show the card.
+- **Unity's call on iOS is an old one.** `Device.RequestStoreReview` asks through `SKStoreReviewController.requestReview`
+  (*seen* in the source that Unity 6000.7.1f1 puts into each Xcode project, `StoreReview.m`), which Apple has
+  deprecated since iOS 14, and the whole class since iOS 18. It is still there in the SDK of iOS 26.5. Apple's way
+  now is [`AppStore.requestReview(in:)`](https://developer.apple.com/documentation/storekit/appstore) with the window's
+  scene, from iOS 16, in Swift only: a small plugin of your own (*not tried*). Look first whether a newer Unity has
+  changed its call.
 - **To see it on Android**, install the app from a track in Google Play, an internal test at least, as a tester who
   hasn't rated it. From a file that you built and installed yourself, nothing appears. On such a track
   the limit doesn't count ([testing](https://developer.android.com/guide/playcore/in-app-review/test)).

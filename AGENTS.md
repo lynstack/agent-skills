@@ -23,7 +23,8 @@ Facts about this project for the workflow skills (`plan-change`, `prove-tests`, 
 
 - **Checks**: `python3 scripts/check.py && python3 -m unittest discover tests`. Also: a changed
   description: `python3 scripts/eval_triggers.py`; a changed instruction: `scripts/eval_tasks.py`. Both
-  spend the user's credits, so ask first.
+  spend the user's credits, so ask first. Changed code in a knowledge skill: `scripts/check_samples.py`, on a Mac
+  with Unity and Xcode; it takes a minute or more and is free.
 - **Ask first**: a new skill; renaming or removing one, which breaks installed copies and lock files;
   renaming a profile entry, which projects have written down; pushing and releasing.
 - **Risky changes**: descriptions (they decide when a skill loads), the entries of both profiles, the

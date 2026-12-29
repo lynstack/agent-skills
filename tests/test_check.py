@@ -228,6 +228,7 @@ class CheckTest(unittest.TestCase):
         self.root = Path(folder.name)
         shutil.copytree(ROOT / "skills", self.root / "skills")
         shutil.copytree(ROOT / "evals", self.root / "evals")
+        shutil.copytree(ROOT / "samples", self.root / "samples", ignore=shutil.ignore_patterns("build"))
         (self.root / "scripts").mkdir()
         shutil.copy(ROOT / "scripts/eval_tasks.py", self.root / "scripts/eval_tasks.py")
         for file in (*ROOT.glob("*.md"), ROOT / "skills.sh.json"):
@@ -268,7 +269,7 @@ class CheckTest(unittest.TestCase):
         readme.write_text(text[:end] + row + text[end:])
 
     def test_a_knowledge_skill_says_what_it_was_verified_on(self):
-        self.add_skill("some-engine", "# Some engine\n\n**Verified on:** version 4\n[More](more.md)\n")
+        self.add_skill("some-engine", "# Some engine\n\n**Verified on:** version 4\n\n**Versions move.** Look.\n[More](more.md)\n")
         more = self.root / "skills/some-engine/more.md"
         more.write_text("# More\n\n**Verified on:** version 4, a phone\n")
         self.assertEqual(check(self.root), [])
@@ -276,6 +277,26 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(
             check(self.root),
             ["some-engine: more.md has no line that starts with '**Verified on:**'"],
+        )
+        more.write_text("# More\n\n**Verified on:** version 4\n")
+        self.replace("skills/some-engine/SKILL.md", "**Versions move.** Look.", "")
+        self.assertEqual(
+            check(self.root), ["some-engine: SKILL.md has no paragraph that starts with '**Versions move.**'"]
+        )
+
+    def test_code_that_no_sample_file_checks(self):
+        page = "skills/plan-change/references/cases.md"
+        original = (self.root / page).read_text()
+        (self.root / page).write_text(original + "\n- In a list:\n\n  ```csharp\n  int a;\n  ```\n")
+        self.assertEqual(
+            check(self.root), ["no file in samples/ checks the csharp of plan-change/references/cases.md"]
+        )
+        file = self.root / "samples/unity/Assets/More.cs"
+        file.write_text("//@ plan-change/references/cases.md csharp\n")
+        self.assertEqual(check(self.root), [])
+        (self.root / page).write_text(original)
+        self.assertEqual(
+            check(self.root), ["samples/ asks for csharp of plan-change/references/cases.md, which has none"]
         )
 
     def test_description_length(self):

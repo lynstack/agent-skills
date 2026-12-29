@@ -21,6 +21,7 @@ This repository holds all skills that Lynstack shares, of two kinds:
   each time it loads, and a step costs far more than its words, as the agent carries it out. A rule
   earns its place by a mistake it prevents. Current models get small tasks right without any skill,
   so a skill must stay out of their way there.
+- **Up to date.** What a skill tells an agent to use is what its makers recommend today.
 - **Say why.** An agent that knows the reason applies a rule well in a case the rule didn't foresee.
 - **Each skill works alone.** People install one at a time, so a skill names another only as "if
   installed", and never links to its files.
@@ -45,8 +46,14 @@ in `references/evidence.md`: open the source before you add or change a number.
   *likely* for an explanation that nobody proved. Say what was never tried, most of all a real
   device, a release build and the store.
 - **A number is an example**, from one device and one scene. Say so, and say how to measure it again.
-- **Code is run, not only read.** Before a sample goes in or changes, compile it exactly as it stands in the
-  page, against the versions named there, and run what can run without the device. Say in the page what that was.
+- **Code is run, not only read.** `python3 scripts/check_samples.py` compiles every sample as it stands on
+  the page, with deprecated calls as errors, and runs what can run without a device
+  ([samples](samples/README.md)). Run it when a sample, a version or a file there changes, and say on the
+  page what was tried. A new page with code needs a file in `samples/` that asks for it.
+- **Nothing on its way out.** Never advise what its vendor calls deprecated or discouraged, or is about to
+  replace. Before you add or renew a page, look up every API, setting and tool it names in the vendor's
+  documentation and in the changelog, the part for the next version too. Name an old way only to say what
+  replaced it and since when.
 - **When something changed**: test the lesson again, then correct it and its `**Verified on:**`. Remove
   a workaround that a release made needless. Never raise a version you didn't test.
 
