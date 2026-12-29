@@ -162,5 +162,21 @@
   {
     "request": "explain to me what a normal map is",
     "skill": null
+  },
+  {
+    "request": "integrate GameAnalytics into our Unity game for iOS and Android",
+    "skill": "mobile-game-services"
+  },
+  {
+    "request": "players in Germany don't get any rewarded ads, the rest of the world does",
+    "skill": "mobile-game-services"
+  },
+  {
+    "request": "google play games sign in works on my phone but not on my colleague's",
+    "skill": "mobile-game-services"
+  },
+  {
+    "request": "what does ATT stand for on iOS?",
+    "skill": null
   }
 ]

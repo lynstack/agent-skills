@@ -64,9 +64,10 @@ No eval measures these two yet.
 What engines, phones and stores really do, learned the slow way. Each page names the versions and devices
 it was seen on; on others, take it as a good first guess and measure.
 
-| Skill | Used when | What it makes the agent do |
-| ----- | --------- | -------------------------- |
-| [game-graphics-performance](skills/game-graphics-performance/SKILL.md) | a game is too slow on phones, or gets quality levels | measure on a weak phone, remove first what nobody sees, prove by pictures that the look stayed, choose the level by itself without flicker |
+| Skill                                                                  | Used when                                                       | What it makes the agent do                                                                                                                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [game-graphics-performance](skills/game-graphics-performance/SKILL.md) | a game is too slow on phones, or gets quality levels            | measure on a weak phone, remove first what nobody sees, prove by pictures that the look stayed, choose the level by itself without flicker                  |
+| [mobile-game-services](skills/mobile-game-services/SKILL.md)           | adding analytics, ads, consent, achievements or the rating card | find what the SDK does unasked, start nothing before a yes, keep the vendor in one place, check what leaves the device, list what only works once published |
 
 ## Fit them to your project
 
