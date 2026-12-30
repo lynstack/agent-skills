@@ -23,6 +23,7 @@ Read what exists before asking anything:
 - the last 30 or so commits: the message form, what gets fixed again and again, files that change
   together;
 - the tests: layers, helpers, fakes, a mutation tool;
+- the linter and the formatter, and what runs them: a config file that no command uses checks nothing;
 - project skills that already describe a workflow (`.claude/skills`, `.agents/skills`).
 
 Run the check command you are about to write down, if it is safe and local: a profile naming a
@@ -30,6 +31,17 @@ command that fails misleads every later session. Note how long a slow one takes.
 failure looks like, in a failed CI run or with a test you break and restore: a command that exits 0,
 or gives a count without naming what failed, costs each later session a hunt. Say in the entry where
 the name is found, or propose fixing the command.
+
+**No linter or formatter?** Offer one, and leave the decision to the user: it is a new tool.
+
+- Take what the language brings along or its community has settled on, not a second one beside it.
+- Try it first without letting it write, and count. If that means a download, ask before it. Thousands of places mean that the code has a style of
+  its own, or none. Then the choice is: all at once in a commit of its own, only files that change
+  anyway, or no formatter. Show a few of the places with the count.
+- Rules that find mistakes come before rules of taste. Leave out a rule whose findings nobody would fix.
+- "Unused" isn't always without effect: a call whose result nobody reads may draw a random number, write
+  a file or register something. Keep such a call, and compare what the program makes before and after.
+- One command for it, in **Checks** and in CI.
 
 ## 2. Draft
 
@@ -42,6 +54,8 @@ under 60 lines, as the agent guide is loaded in every session:
 - **Only what you found.** Each line rests on a file, a command you ran or an answer the user gave.
   Leave out an entry you have nothing for: the skills infer it.
 - **Evidence over taste** for risky areas and cases: what past fixes and incidents show.
+- **In a game**, [references/games.md](references/games.md) says what each entry tends to hold, with
+  Unity and without.
 - When a list outgrows a few lines, move it to the project's docs and link to it.
 
 Keep the heading and the entry names exactly as in the template, in English, whatever language the
